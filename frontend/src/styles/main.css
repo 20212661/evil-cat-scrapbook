@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+/* =========================================================
+   设计令牌（来自设计文档）
+   手账纸白 #F6F0E4 · 复古牛皮纸 #E5CFAD · 豆沙粉 #DBA3A0
+   鼠尾草绿 #A8B59A · 手写墨色 #51423B
+   ========================================================= */
+@theme {
+  --color-paper: #F6F0E4;
+  --color-paper-deep: #ECE2CE;
+  --color-kraft: #E5CFAD;
+  --color-kraft-deep: #CDB186;
+  --color-rose: #DBA3A0;
+  --color-rose-deep: #C48481;
+  --color-sage: #A8B59A;
+  --color-sage-deep: #869678;
+  --color-sun: #F4DEA6;
+  --color-sun-deep: #E6C978;
+  --color-ink: #51423B;
+  --color-ink-soft: #7B6A5F;
+  --color-ink-faint: #A3948A;
+  --color-line: #D8CAB3;
+  --color-card: #FFFDF8;
+  --color-desk: #DFC7A3;
+  --color-desk-deep: #CDB08A;
+
+  --font-hand: "Ma Shan Zheng", "STKaiti", "KaiTi", "楷体", "Noto Serif SC", serif;
+  --font-cute: "ZCOOL KuaiLe", "YouYuan", "幼圆", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-latin: "Caveat", "Segoe Print", "Ink Free", "Comic Sans MS", cursive;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+
+  --shadow-sheet: 0 1px 2px rgba(60, 45, 30, 0.12), 0 18px 50px -18px rgba(60, 45, 30, 0.45);
+  --shadow-card: 0 1px 2px rgba(81, 66, 59, 0.1), 0 10px 24px -10px rgba(81, 66, 59, 0.35);
+  --shadow-lift: 0 8px 14px rgba(81, 66, 59, 0.14), 0 28px 50px -14px rgba(81, 66, 59, 0.45);
+  --shadow-sticky: 2px 6px 14px -4px rgba(81, 66, 59, 0.35);
+
+  --animate-paw: paw-fade 1.5s ease-out forwards;
+  --animate-shimmer: shimmer 1.4s infinite;
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+}
+
+/* 夜间手账：暖色台灯下的深棕纸。html.night 覆盖同名变量即可，所有组件自动跟随 */
+html.night {
+  --color-paper: #3A302A;
+  --color-paper-deep: #332A25;
+  --color-kraft: #6A5541;
+  --color-kraft-deep: #52402F;
+  --color-rose: #B9807C;
+  --color-rose-deep: #A36864;
+  --color-sage: #7F9071;
+  --color-sage-deep: #6A7A5E;
+  --color-sun: #8C7446;
+  --color-sun-deep: #7A6339;
+  --color-ink: #EBDCC7;
+  --color-ink-soft: #BCA992;
+  --color-ink-faint: #8E7D6B;
+  --color-line: #57483E;
+  --color-card: #463A32;
+  --color-desk: #1F1916;
+  --color-desk-deep: #15110F;
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 60px -16px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 8px 14px rgba(0, 0, 0, 0.35), 0 28px 50px -14px rgba(0, 0, 0, 0.7);
+  --shadow-sticky: 2px 6px 14px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* Element Plus 的变量定义在未分层的 :root 里，这里的覆盖必须同样不分层且特异性更高才生效 */
+html:root {
+  /* Element Plus（后台用）改成手账配色 */
+  --el-color-primary: #C48481;
+  --el-color-primary-light-3: #D1A19E;
+  --el-color-primary-light-5: #DDB8B5;
+  --el-color-primary-light-7: #E9D0CE;
+  --el-color-primary-light-8: #EFDDDB;
+  --el-color-primary-light-9: #F6ECEB;
+  --el-color-primary-dark-2: #A96F6C;
+  --el-color-success: #869678;
+  --el-color-success-light-3: #A3B096;
+  --el-color-success-light-5: #BEC8B4;
+  --el-color-success-light-7: #D9DFD2;
+  --el-color-success-light-8: #E5E9E1;
+  --el-color-success-light-9: #F1F3EF;
+  --el-color-success-dark-2: #6F7D63;
+  --el-color-danger: #C96F6F;
+  --el-color-danger-light-3: #D78F8F;
+  --el-color-danger-light-5: #E3AEAE;
+  --el-color-danger-light-7: #F0CDCD;
+  --el-color-danger-light-8: #F4DCDC;
+  --el-color-danger-light-9: #F9ECEC;
+  --el-color-danger-dark-2: #A85A5A;
+  --el-border-radius-base: 6px;
+  --el-font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --el-bg-color: #FFFDF8;
+  --el-fill-color-blank: #FFFDF8;
+  --el-text-color-primary: #51423B;
+  --el-text-color-regular: #51423B;
+  --el-border-color: #D8CAB3;
+  --el-border-color-light: #E2D7C4;
+  --el-border-color-lighter: #ECE3D3;
+}
+
+@layer base {
+  :root {
+    /* 纸张颗粒：feTurbulence 噪点染成暖棕色，极低透明度叠在纸色上 */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0 0.23 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.17 0 0 0 0 0.1 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* 拍立得在夜里也不会变成深色纸，只是被灯光压暗一点；上面的字始终用深墨色 */
+    --color-photo-frame: #FFFDF8;
+    --color-photo-ink: #51423B;
+    --color-photo-back: #E5CFAD;
+
+  }
+  html.night {
+    --color-photo-frame: #D9CDB8;
+    --color-photo-ink: #4A3B34;
+    --color-photo-back: #C4AE89;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100vh;
+    background-color: var(--color-desk);
+    background-image:
+      radial-gradient(1200px 520px at 50% -8%, rgba(255, 255, 255, 0.42), transparent 70%),
+      var(--grain-strong);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  html.night body {
+    background-image:
+      radial-gradient(900px 480px at 28% -6%, rgba(255, 184, 108, 0.16), transparent 70%),
+      var(--grain-strong);
+  }
+  ::selection {
+    background: var(--color-rose);
+    color: var(--color-card);
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  :focus-visible {
+    outline: 2px dashed var(--color-rose-deep);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  /* ---------- 纸张 ---------- */
+  .paper {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.55), transparent 50%), var(--grain);
+    transition: background-color 0.5s ease;
+  }
+  html.night .paper {
+    background-image: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.04), transparent 50%), var(--grain);
+  }
+  .paper-lined {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), var(--color-line) calc(2rem - 1px) 2rem);
+    background-position: 0 0.85rem;
+    background-repeat: repeat;
+    background-size: 100% 2rem;
+  }
+  .paper-grid {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .hand { font-family: var(--font-hand); }
+  .cute { font-family: var(--font-cute); }
+  .latin { font-family: var(--font-latin); }
+
+  /* ---------- 胶带 ---------- */
+  .tape {
+    position: relative;
+    display: inline-block;
+    height: 30px;
+    width: 120px;
+    background-color: var(--tape-color, var(--color-rose));
+    opacity: 0.82;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    clip-path: polygon(0% 12%, 3% 0%, 97% 2%, 100% 14%, 99% 50%, 100% 88%, 96% 100%, 3% 98%, 0% 86%, 1% 50%);
+    pointer-events: none;
+  }
+  .tape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--tape-pattern, none);
+    background-size: var(--tape-pattern-size, 12px 12px);
+    opacity: 0.6;
+  }
+  .tape-rose { --tape-color: var(--color-rose); --tape-pattern: radial-gradient(circle, rgba(255, 255, 255, 0.95) 1.3px, transparent 1.8px); }
+  .tape-sage { --tape-color: var(--color-sage); --tape-pattern: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 3px, transparent 3px 9px); --tape-pattern-size: auto; }
+  .tape-kraft { --tape-color: var(--color-kraft); --tape-pattern: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.4) 0 2px, transparent 2px 8px); --tape-pattern-size: auto; }
+  .tape-sun { --tape-color: var(--color-sun); --tape-pattern: radial-gradient(circle, var(--color-rose-deep) 1.5px, transparent 2.2px); --tape-pattern-size: 14px 14px; }
+  html.night .tape { opacity: 0.9; }
+
+  /* ---------- 便签 ---------- */
+  .note {
+    position: relative;
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-sticky);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 45%);
+  }
+  .note::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(to bottom left, var(--color-desk) 0 50%, rgba(0, 0, 0, 0.1) 50% 58%, transparent 58%);
+    border-bottom-right-radius: 2px;
+  }
+  .note-rose { background-color: var(--color-rose); }
+  .note-sage { background-color: var(--color-sage); }
+  .note-card { background-color: var(--color-card); }
+  .note-lined {
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 calc(1.9rem - 1px), rgba(81, 66, 59, 0.14) calc(1.9rem - 1px) 1.9rem),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 45%);
+  }
+  html.night .note {
+    color: #1F1916;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 45%);
+  }
+
+  /* ---------- 拍立得 ---------- */
+  .polaroid {
+    background: var(--color-photo-frame);
+    color: var(--color-photo-ink);
+    box-shadow: var(--shadow-card);
+  }
+  .polaroid-tilt {
+    transform: rotate(var(--rot, 0deg));
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  }
+  .polaroid-tilt.polaroid-hover:hover {
+    transform: rotate(0deg) translateY(-8px) scale(1.03);
+    z-index: 5;
+  }
+  .polaroid-tilt.polaroid-hover:hover .polaroid { box-shadow: var(--shadow-lift); }
+  .flip-scene { perspective: 1200px; }
+  .flip-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.2, 1);
+  }
+  .flip-inner.is-flipped { transform: rotateY(180deg); }
+  .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+
+  /* ---------- 印章、标签 ---------- */
+  .stamp {
+    font-family: var(--font-hand);
+    color: var(--color-rose-deep);
+    border: 3px double var(--color-rose-deep);
+    border-radius: 6px;
+    padding: 1px 12px;
+    transform: rotate(-6deg);
+    opacity: 0.9;
+    mix-blend-mode: multiply;
+    display: inline-block;
+    line-height: 1.5;
+  }
+  html.night .stamp { mix-blend-mode: normal; opacity: 0.8; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-cute);
+    font-size: 13px;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--color-paper-deep);
+    color: var(--color-ink-soft);
+    border: 1px solid var(--color-line);
+  }
+
+  .link-hand {
+    text-decoration: underline wavy var(--color-rose) 1.5px;
+    text-underline-offset: 5px;
+    transition: color 0.2s;
+  }
+  .link-hand:hover { color: var(--color-rose-deep); }
+
+  /* ---------- 笔记本索引标签（导航） ---------- */
+  .tab {
+    font-family: var(--font-hand);
+    font-size: 17px;
+    line-height: 1;
+    color: var(--color-ink);
+    padding: 9px 16px 20px;
+    border-radius: 8px 8px 0 0;
+    background: var(--tab-color, var(--color-kraft));
+    box-shadow: 0 -2px 6px -2px rgba(60, 45, 30, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+    transform: rotate(var(--tab-rot, -2deg));
+    transform-origin: bottom center;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.25s, padding 0.25s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .tab:hover { transform: rotate(0deg) translateY(-4px); filter: brightness(1.04); }
+  .tab.router-link-active, .tab.is-active {
+    transform: rotate(0deg);
+    padding-bottom: 26px;
+    filter: brightness(1.05);
+    z-index: 2;
+  }
+  .tab-rose { --tab-color: var(--color-rose); }
+  .tab-sage { --tab-color: var(--color-sage); }
+  .tab-kraft { --tab-color: var(--color-kraft); }
+  .tab-sun { --tab-color: var(--color-sun); }
+  html.night .tab { color: #1F1916; }
+
+  /* ---------- 按钮 ---------- */
+  .btn-hand {
+    font-family: var(--font-cute);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-hand:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: var(--shadow-lift); }
+  .btn-hand:active { transform: translateY(0) scale(0.97); }
+  .btn-hand:disabled { opacity: 0.6; pointer-events: none; }
+  .btn-hand-outline {
+    background: transparent;
+    color: var(--color-ink);
+    border: 2px dashed var(--color-ink-soft);
+    box-shadow: none;
+  }
+
+  /* ---------- 猫爪印 ---------- */
+  .paw-mark {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    z-index: 80;
+    color: var(--color-ink);
+    opacity: 0;
+    animation: var(--animate-paw);
+  }
+  @keyframes paw-fade {
+    0% { opacity: 0; transform: scale(0.5) rotate(var(--rot)); }
+    18% { opacity: 0.5; }
+    100% { opacity: 0; transform: scale(1) rotate(var(--rot)); }
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  /* 猫爪盖章：从大到小砸下来，抖一下留在纸上再淡出 */
+  .stamp-anim { animation: stamp-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+  @keyframes stamp-in {
+    0% { opacity: 0; transform: scale(2.4) rotate(var(--rot)); }
+    55% { opacity: 1; transform: scale(0.9) rotate(var(--rot)); }
+    75% { opacity: 0.95; transform: scale(1.06) rotate(var(--rot)); }
+    100% { opacity: 0.85; transform: scale(1) rotate(var(--rot)); }
+  }
+  .fade-enter-active, .fade-leave-active { transition: opacity 0.25s ease; }
+  .fade-enter-from, .fade-leave-to { opacity: 0; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, var(--color-paper-deep) 25%, var(--color-paper) 50%, var(--color-paper-deep) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  /* ---------- 页面切换 ---------- */
+  .page-enter-active, .page-leave-active { transition: opacity 0.25s ease, transform 0.3s ease; }
+  .page-enter-from { opacity: 0; transform: translateY(14px) rotate(-0.3deg); }
+  .page-leave-to { opacity: 0; transform: translateY(-8px); }
+
+  /* ---------- 涂鸦 ---------- */
+  .doodle path, .doodle circle, .doodle ellipse, .doodle line {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/* Element Plus 的弹层挂在 body 下，需要跟随手账配色 */
+.el-message-box, .el-dialog, .el-drawer {
+  --el-bg-color: var(--color-card);
+  --el-text-color-primary: var(--color-ink);
+  --el-text-color-regular: var(--color-ink-soft);
+  --el-border-color: var(--color-line);
+  --el-fill-color-blank: var(--color-card);
+}
+
+/* 滚动条也做成手账风 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-kraft-deep) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--color-kraft-deep); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }

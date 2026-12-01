@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9E0EA"/><stop offset="1" stop-color="#EEF3EA"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="600" fill="#DCE8EA"/>
+
+    <rect width="800" height="600" fill="#DCE8EA"/>
+    <path d="M0,120 H800 M0,240 H800 M0,360 H800 M100,0 V400 M200,0 V400 M300,0 V400 M400,0 V400 M500,0 V400 M600,0 V400 M700,0 V400" stroke="#C9DADD" stroke-width="3"/>
+    <rect y="400" width="800" height="200" fill="#C4D6DB"/>
+    <path d="M170,400 L200,510 Q400,548 600,510 L630,400" fill="#FFFDF8" stroke="#51423B" stroke-width="4"/>
+    <ellipse cx="400" cy="400" rx="230" ry="60" fill="#FFFDF8" stroke="#51423B" stroke-width="4"/>
+    <g transform="translate(400 330)">
+      <path d="M-110,60 L-132,20 L-100,10 L-122,-30 L-85,-26 L-96,-70 L-60,-56 L-55,-100 L-30,-72 L0,-112 L25,-72 L55,-100 L60,-56 L96,-70 L85,-26 L122,-30 L100,10 L132,20 L110,60 Z" fill="#A89C90" stroke="#51423B" stroke-width="4" stroke-linejoin="round"/>
+      <g transform="translate(0 -8) scale(0.92)"><g>
+    <path d="M-18,-58 L-12,-32 M0,-62 L0,-34 M18,-58 L12,-32" stroke="#6B615A" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <ellipse cx="0" cy="20" rx="32" ry="20" fill="#EFE7DC"/>
+    <path d="M-37,-10 Q-28,-2 -19,-10" stroke="#51423B" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M19,-10 Q28,-2 37,-10" stroke="#51423B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-46" cy="16" rx="9" ry="5" fill="#DBA3A0" opacity="0.6"/><ellipse cx="46" cy="16" rx="9" ry="5" fill="#DBA3A0" opacity="0.6"/>
+    <path d="M-7,14 L7,14 L0,23 Z" fill="#DBA3A0" stroke="#51423B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-10,31 Q0,23 10,31" stroke="#51423B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M-40,12 L-72,6 M-40,22 L-72,24 M40,12 L72,6 M40,22 L72,24" stroke="#51423B" stroke-width="2.5" stroke-linecap="round"/>
+    
+  </g></g>
+    </g>
+    <ellipse cx="400" cy="396" rx="210" ry="46" fill="#A9CBE0" opacity="0.85"/>
+    <ellipse cx="400" cy="400" rx="210" ry="46" fill="none" stroke="#8FB8D8" stroke-width="4"/>
+    <path d="M250,170 q12,24 0,36 q-12,-12 0,-36 M560,190 q12,24 0,36 q-12,-12 0,-36 M640,150 q10,20 0,30 q-10,-10 0,-30" fill="#8FB8D8"/>
+    <circle cx="620" cy="320" r="14" fill="none" stroke="#8FB8D8" stroke-width="3"/><circle cx="660" cy="280" r="9" fill="none" stroke="#8FB8D8" stroke-width="3"/>
+    <circle cx="180" cy="300" r="11" fill="none" stroke="#8FB8D8" stroke-width="3"/><circle cx="150" cy="345" r="6" fill="none" stroke="#8FB8D8" stroke-width="3"/>
+  
+<rect width="800" height="600" filter="url(#grain)" opacity="0.07"/>
+</svg>

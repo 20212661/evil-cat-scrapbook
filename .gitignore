@@ -1,0 +1,23 @@
+# ===== 通用 =====
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.local
+
+# ===== 后端 =====
+backend/target/
+backend/data/
+backend/uploads/
+backend/h2.mv.db
+
+# ===== 前端 =====
+frontend/node_modules/
+frontend/dist/
+frontend/stats.html
+# src/types/components.d.ts 是 unplugin 生成的 Element Plus 组件类型声明，需要提交，保证干净的仓库也能通过类型检查
+
+# ===== 上线后放真实照片/视频的目录 =====
+data/
+uploads/

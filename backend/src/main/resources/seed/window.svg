@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9E0EA"/><stop offset="1" stop-color="#EEF3EA"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="600" fill="#EDE3D3"/>
+
+    <rect width="800" height="600" fill="#EDE3D3"/>
+    <rect x="200" y="40" width="420" height="330" fill="url(#sky)" stroke="#51423B" stroke-width="6"/>
+    <path d="M200,330 Q320,260 440,320 Q560,250 620,300 L620,370 L200,370 Z" fill="#A8B59A"/>
+    <circle cx="300" cy="232" r="40" fill="#A8B59A"/><rect x="292" y="252" width="16" height="60" fill="#9A7B5E"/>
+    <path d="M480,150 q10,-12 20,0 q10,-12 20,0 M545,190 q8,-10 16,0 q8,-10 16,0" stroke="#51423B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <line x1="410" y1="40" x2="410" y2="370" stroke="#51423B" stroke-width="6"/>
+    <line x1="200" y1="205" x2="620" y2="205" stroke="#51423B" stroke-width="6"/>
+    <rect x="170" y="370" width="480" height="26" fill="#FFFDF8" stroke="#51423B" stroke-width="4"/>
+    <g transform="translate(410 215)">
+      <ellipse cx="0" cy="70" rx="95" ry="85" fill="#A89C90" stroke="#51423B" stroke-width="4"/>
+      <path d="M-70,20 Q-50,70 -65,130 M0,0 Q15,70 0,150 M70,20 Q50,70 65,130" stroke="#6B615A" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g transform="translate(0 -60)">
+        <path d="M-64,-28 L-80,-96 L-16,-64 Z" fill="#A89C90" stroke="#51423B" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M64,-28 L80,-96 L16,-64 Z" fill="#A89C90" stroke="#51423B" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="0" rx="72" ry="62" fill="#A89C90" stroke="#51423B" stroke-width="4"/>
+        <path d="M-18,-58 L-12,-30 M0,-62 L0,-32 M18,-58 L12,-30" stroke="#6B615A" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+      <path d="M90,100 Q164,122 152,36" stroke="#51423B" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M90,100 Q164,122 152,36" stroke="#A89C90" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <path d="M152,36 Q152,20 140,14" stroke="#6B615A" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </g>
+  
+<rect width="800" height="600" filter="url(#grain)" opacity="0.07"/>
+</svg>
