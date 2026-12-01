@@ -86,7 +86,7 @@ function setMediaType(t: MediaType) {
 <template>
   <div v-loading="loading" class="grid gap-8 xl:grid-cols-[1fr_340px]">
     <section class="rounded-md bg-[var(--color-card)] p-6 shadow-[var(--shadow-card)]">
-      <div class="grid gap-5 sm:grid-cols-2">
+      <div class="grid gap-5 sm:grid-cols-[220px_1fr]">
         <label class="block">
           <span class="cute text-[13px] text-ink-soft">日期</span>
           <el-date-picker v-model="form.diaryDate" type="date" value-format="YYYY-MM-DD" class="!w-full" />

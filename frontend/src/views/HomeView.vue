@@ -115,7 +115,8 @@ onMounted(() => { if (home.value) dropIn() })
           <RouterLink to="/gallery" class="cute link-hand ml-auto shrink-0 text-[15px]">去照片墙 →</RouterLink>
         </div>
         <div class="flex flex-wrap items-start justify-center gap-5 sm:gap-6">
-          <div v-for="(photo, i) in home.photos.slice(0, 5)" :key="photo.id" class="w-[44%] sm:w-[30%] lg:w-[17.2%]" data-drop>
+          <!-- 窄屏一行 2 张、中屏一行 4 张，只放 4 张；宽屏一行 5 张 -->
+          <div v-for="(photo, i) in home.photos.slice(0, 5)" :key="photo.id" class="w-[44%] sm:w-[22%] lg:w-[17.2%]" :class="{ 'hidden lg:block': i === 4 }" data-drop>
             <PolaroidCard :src="photo.url" :caption="photo.title" :rotation="tilts[(i + 2) % 5]" :ratio="(photo.width && photo.height) ? `${photo.width} / ${photo.height}` : '4 / 3'" />
           </div>
         </div>

@@ -83,7 +83,7 @@ async function remove(m: MemoryItem) {
       <el-button type="primary" @click="openCreate">＋ 添加纪念</el-button>
     </div>
 
-    <el-table :data="items" class="rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]" empty-text="还没有纪念 日">
+    <el-table :data="items" class="admin-table rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]" empty-text="还没有纪念 日">
       <el-table-column label="照片" width="92">
         <template #default="{ row }">
           <img v-if="row.photoUrl" :src="row.photoUrl" alt="" class="h-12 w-16 rounded-[3px] border-2 border-white object-cover shadow">
@@ -91,15 +91,17 @@ async function remove(m: MemoryItem) {
         </template>
       </el-table-column>
       <el-table-column prop="memoryDate" label="日期" width="130" />
-      <el-table-column prop="title" label="事项" min-width="160" />
+      <el-table-column label="事项" min-width="160">
+        <template #default="{ row }"><span class="row-title">{{ row.title }}</span></template>
+      </el-table-column>
       <el-table-column label="类型" width="120">
         <template #default="{ row }"><el-tag size="small" effect="plain">{{ TYPES.find((t) => t.value === row.milestoneType)?.label ?? row.milestoneType }}</el-tag></template>
       </el-table-column>
       <el-table-column prop="description" label="描述" min-width="220" show-overflow-tooltip />
-      <el-table-column label="操作" width="170" fixed="right">
+      <el-table-column label="操作" width="140" fixed="right">
         <template #default="{ row }">
-          <el-button size="small" @click="openEdit(row as MemoryItem)">编辑</el-button>
-          <el-button size="small" type="danger" plain @click="remove(row as MemoryItem)">删除</el-button>
+          <el-button size="small" type="primary" link @click="openEdit(row as MemoryItem)">✎ 编辑</el-button>
+          <el-button size="small" type="danger" link @click="remove(row as MemoryItem)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

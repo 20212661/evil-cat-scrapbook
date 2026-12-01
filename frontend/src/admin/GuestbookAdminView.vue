@@ -102,7 +102,7 @@ const STYLE: Record<string, string> = { letter: '信纸', postcard: '明信片',
       <el-tab-pane label="已通过" name="approved" />
     </el-tabs>
 
-    <el-table v-loading="loading" :data="rows" class="rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]" empty-text="这里没有信">
+    <el-table v-loading="loading" :data="rows" class="admin-table rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]" empty-text="这里没有信">
       <el-table-column prop="nickname" label="署名" width="130" show-overflow-tooltip />
       <el-table-column label="内容" min-width="260">
         <template #default="{ row }">

@@ -114,18 +114,20 @@ function onUploaded(url: string) {
     </p>
 
     <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-      <div v-for="p in shown" :key="p.id" class="group relative rounded-md bg-[var(--color-card)] p-2.5 pb-3 shadow-[var(--shadow-card)]">
-        <img :src="p.url" :alt="p.title" class="block aspect-[4/3] w-full rounded-[3px] object-cover">
+      <div v-for="p in shown" :key="p.id" class="admin-card group relative rounded-md bg-[var(--color-card)] p-2.5 pb-2 shadow-[var(--shadow-card)]">
+        <img :src="p.url" :alt="p.title" class="block aspect-[4/3] w-full rounded-[3px] object-cover transition-transform duration-300 group-hover:scale-[1.02]">
         <p class="hand mt-2 truncate text-[17px] leading-tight text-ink">{{ p.title }}</p>
         <p class="cute mt-0.5 truncate text-[11px] text-ink-faint">
           {{ p.takenAt || '日期未填' }}<span v-if="p.tagName"> · #{{ p.tagName }}</span> · {{ p.likes }} 爪
         </p>
         <p v-if="p.backNote" class="hand mt-1 line-clamp-1 text-[13px] italic text-ink-soft">“{{ p.backNote }}”</p>
-        <div class="mt-2 flex gap-1.5">
-          <el-button size="small" @click="openEdit(p)">编辑</el-button>
-          <el-button size="small" plain @click="move(p, -1)">←</el-button>
-          <el-button size="small" plain @click="move(p, 1)">→</el-button>
-          <el-button size="small" type="danger" plain class="ml-auto" @click="remove(p)">删</el-button>
+        <div class="mt-3 flex w-full items-center gap-2 border-t border-dashed border-[var(--color-line)] pt-2">
+          <el-button size="small" type="primary" link @click="openEdit(p)">✎ 编辑</el-button>
+          <span class="ml-auto inline-flex items-center rounded-full bg-[var(--color-paper-deep)] p-0.5">
+            <button type="button" class="sort-btn" title="往前挪" aria-label="往前挪" @click="move(p, -1)">‹</button>
+            <button type="button" class="sort-btn" title="往后挪" aria-label="往后挪" @click="move(p, 1)">›</button>
+          </span>
+          <el-button size="small" type="danger" link @click="remove(p)">删除</el-button>
         </div>
       </div>
     </div>

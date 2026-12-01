@@ -519,6 +519,20 @@ html:root {
 .admin-table .el-table__cell { padding: 10px 0; }
 .admin-table .row-title { font-family: var(--font-hand); font-size: 19px; line-height: 1.2; color: var(--color-ink); }
 
+/* 后台卡片：悬停时轻轻抬起；排序用的小圆按钮 */
+.admin-card { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s; }
+.admin-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.sort-btn {
+  width: 24px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--color-ink-soft);
+  transition: background-color 0.2s, color 0.2s;
+}
+.sort-btn:hover { background: var(--color-card); color: var(--color-ink); }
+
 /* 手账编辑器里的按键提示 */
 kbd.key {
   display: inline-block;

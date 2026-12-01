@@ -96,15 +96,17 @@ async function move(s: Sticker, dir: -1 | 1) {
     </div>
 
     <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
-      <div v-for="s in items" :key="s.id" class="flex flex-col items-center rounded-md bg-[var(--color-card)] p-4 shadow-[var(--shadow-card)]">
-        <img :src="s.imageUrl" :alt="s.name" class="aspect-square w-full max-w-[130px] object-contain">
+      <div v-for="s in items" :key="s.id" class="admin-card group flex flex-col items-center rounded-md bg-[var(--color-card)] p-4 pb-2 shadow-[var(--shadow-card)]">
+        <img :src="s.imageUrl" :alt="s.name" class="aspect-square w-full max-w-[130px] object-contain transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
         <p class="hand mt-2 text-[18px] leading-tight text-ink">{{ s.name }}</p>
         <p class="cute mt-0.5 text-[11px] text-ink-faint">#{{ s.mood || '未分类' }} · 被拿走 {{ s.downloads }} 次</p>
-        <div class="mt-2 flex gap-1.5">
-          <el-button size="small" @click="openEdit(s)">编辑</el-button>
-          <el-button size="small" plain @click="move(s, -1)">←</el-button>
-          <el-button size="small" plain @click="move(s, 1)">→</el-button>
-          <el-button size="small" type="danger" plain @click="remove(s)">删</el-button>
+        <div class="mt-3 flex w-full items-center gap-2 border-t border-dashed border-[var(--color-line)] pt-2">
+          <el-button size="small" type="primary" link @click="openEdit(s)">✎ 编辑</el-button>
+          <span class="ml-auto inline-flex items-center rounded-full bg-[var(--color-paper-deep)] p-0.5">
+            <button type="button" class="sort-btn" title="往前挪" aria-label="往前挪" @click="move(s, -1)">‹</button>
+            <button type="button" class="sort-btn" title="往后挪" aria-label="往后挪" @click="move(s, 1)">›</button>
+          </span>
+          <el-button size="small" type="danger" link @click="remove(s)">删除</el-button>
         </div>
       </div>
     </div>
