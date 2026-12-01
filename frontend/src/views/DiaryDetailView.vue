@@ -121,7 +121,7 @@ const showVideo = computed(() => !!entry.value && entry.value.mediaType === 'vid
       </article>
 
       <!-- 相邻的几页 -->
-      <nav v-if="detail.prev || detail.next" class="mt-10 grid gap-6 sm:grid-cols-2" aria-label="相邻日记">
+      <nav v-if="detail.prev || detail.next" class="mt-12 grid gap-6" :class="detail.prev && detail.next ? 'sm:grid-cols-2' : 'mx-auto max-w-sm'" aria-label="相邻日记">
         <RouterLink
           v-if="detail.prev"
           :to="`/diary/${detail.prev.id}`"
@@ -129,18 +129,18 @@ const showVideo = computed(() => !!entry.value && entry.value.mediaType === 'vid
           :style="{ '--rot': '-1deg' }"
         >
           <WashiTape tone="sage" class="absolute -top-2 left-8" :width="80" :rotate="-8" />
-          <span class="cute text-[12px] opacity-70">← 之前的一页</span>
+          <span class="cute text-[13px] opacity-75">← 之前的一页</span>
           <img :src="coverOf(detail.prev)" alt="" class="mt-1 block aspect-[16/9] w-full rounded-[2px] object-cover">
           <p class="hand truncate px-1 pt-2 text-center text-[18px] leading-snug">{{ detail.prev.title }}</p>
         </RouterLink>
         <RouterLink
           v-if="detail.next"
           :to="`/diary/${detail.next.id}`"
-          class="polaroid polaroid-tilt polaroid-hover relative block p-3 pt-6 sm:col-start-2"
+          class="polaroid polaroid-tilt polaroid-hover relative block p-3 pt-6"
           :style="{ '--rot': '1deg' }"
         >
           <WashiTape tone="sun" class="absolute -top-2 right-8" :width="80" :rotate="8" />
-          <span class="cute text-[12px] opacity-70">之后的一页 →</span>
+          <span class="cute text-[13px] opacity-75">之后的一页 →</span>
           <img :src="coverOf(detail.next)" alt="" class="mt-1 block aspect-[16/9] w-full rounded-[2px] object-cover">
           <p class="hand truncate px-1 pt-2 text-center text-[18px] leading-snug">{{ detail.next.title }}</p>
         </RouterLink>

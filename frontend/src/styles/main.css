@@ -352,6 +352,7 @@ html:root {
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .stat-stamp:hover { transform: rotate(0deg) scale(1.06); }
+  html.night .stat-stamp { filter: brightness(1.5) saturate(1.1); background: rgba(255, 255, 255, 0.05); }
   .stat-stamp b { font-family: var(--font-hand); font-weight: normal; font-size: 32px; line-height: 1; }
   .stat-stamp span { font-family: var(--font-cute); font-size: 13px; margin-top: 3px; color: var(--color-ink-soft); }
 
@@ -464,6 +465,38 @@ html:root {
   .doodle path, .doodle circle, .doodle ellipse, .doodle line {
     vector-effect: non-scaling-stroke;
   }
+}
+
+/* 后台侧栏：选中项是一张贴在纸上的小卡片 */
+.admin-menu.el-menu { --el-menu-item-height: 44px; --el-menu-hover-bg-color: var(--color-paper-deep); padding: 0 10px; }
+.admin-menu .el-menu-item {
+  margin: 3px 0;
+  border-radius: 10px;
+  font-family: var(--font-cute);
+  font-size: 15px;
+  color: var(--color-ink-soft);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.admin-menu .el-menu-item:hover { color: var(--color-ink); transform: translateX(2px); }
+.admin-menu .el-menu-item.is-active {
+  position: relative;
+  background: var(--color-card);
+  color: var(--color-rose-deep);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.8deg);
+}
+.admin-menu .el-menu-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 14px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 2px;
+  background: var(--color-rose);
+  opacity: 0.85;
+  transform: rotate(-6deg);
 }
 
 /* Element Plus 的弹层挂在 body 下，需要跟随手账配色 */

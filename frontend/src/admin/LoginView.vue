@@ -5,6 +5,7 @@ import { adminApi } from '@/api/admin'
 import { setAdminToken } from '@/composables/useAdminAuth'
 import DoodleCat from '@/components/deco/DoodleCat.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
+import DeskDecor from '@/components/layout/DeskDecor.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -32,7 +33,8 @@ async function login() {
 
 <template>
   <div class="flex min-h-screen items-center justify-center p-6">
-    <div class="paper relative w-full max-w-md rounded-md p-8 shadow-[var(--shadow-sheet)]" style="transform: rotate(-0.6deg)">
+    <DeskDecor />
+    <div class="paper relative z-[1] w-full max-w-md rounded-md p-8 shadow-[var(--shadow-sheet)]" style="transform: rotate(-0.6deg)">
       <WashiTape tone="rose" class="absolute -top-3 left-1/2 -translate-x-1/2" :width="130" />
       <div class="mx-auto w-28 text-ink animate-bob">
         <DoodleCat variant="box" />

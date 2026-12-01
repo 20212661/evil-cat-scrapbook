@@ -31,14 +31,14 @@ const cards = computed(() => [
     <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
       <RouterLink v-for="c in cards" :key="c.label" :to="c.to" class="block transition-transform hover:-translate-y-1">
         <StickyNote :tone="c.tone" :rotate="c.rot" class="!p-4 text-center">
-          <p class="hand text-[40px] leading-none">{{ c.value }}</p>
+          <p class="hand text-[44px] leading-none">{{ c.value }}</p>
           <p class="cute mt-1 text-[13px] opacity-80">{{ c.label }}</p>
         </StickyNote>
       </RouterLink>
     </div>
 
     <div class="grid gap-6 xl:grid-cols-2">
-      <section class="rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
+      <section class="flex flex-col rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="hand text-[24px] text-ink">最近的日记</h2>
           <RouterLink to="/admin/diary/new" class="btn-hand !px-3 !py-1.5 !text-[13px]">写日记</RouterLink>
@@ -57,7 +57,7 @@ const cards = computed(() => [
         <p v-else class="cute text-[14px] text-ink-faint">还没有日记。</p>
       </section>
 
-      <section class="rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
+      <section class="flex flex-col rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="hand text-[24px] text-ink">待审的来信</h2>
           <RouterLink to="/admin/guestbook" class="cute text-[13px] text-ink-soft link-hand">去审核</RouterLink>
@@ -68,7 +68,11 @@ const cards = computed(() => [
             <p class="cute mt-0.5 text-[12px] text-ink-faint">—— {{ m.nickname }} · {{ formatRelativeTime(m.createdAt) }}</p>
           </li>
         </ul>
-        <p v-else class="cute text-[14px] text-ink-faint">没有待审的来信，信箱很干净。</p>
+        <div v-else class="flex flex-col items-center justify-center py-10 text-center">
+          <img src="/stickers/thumbs-up.svg" alt="" class="w-28 -rotate-6 opacity-90">
+          <p class="hand mt-3 text-[22px] text-ink">信箱空空，全部处理完啦</p>
+          <p class="cute mt-1 text-[13px] text-ink-faint">有新来信时，这里会第一时间贴出来。</p>
+        </div>
       </section>
     </div>
 

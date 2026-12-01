@@ -528,7 +528,7 @@ const stickers = {
 
   'zoomies': sticker(`<path d="M30,150 Q36,110 90,106 L176,112 Q222,120 218,154 Q214,184 130,186 Q40,186 30,150 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
     ${d('M70,182 L52,214', 7)}${d('M100,186 L92,218', 7)}${d('M160,186 L178,214', 7)}${d('M184,182 L206,210', 7)}
-    <g transform="translate(124 30) scale(0.72)">${doodleHead({ eyes: 'wide', mouth: 'open' })}</g>
+    <g transform="translate(90 32) scale(0.72)">${doodleHead({ eyes: 'wide', mouth: 'open' })}</g>
     ${d('M30,136 L4,136', 6)}${d('M34,158 L8,160', 6)}${d('M44,110 L22,96', 6)}${d('M96,82 L92,60', 6)}`),
 
   'sad': sticker(`${doodleBody}${doodleHead({ eyes: 'sad', mouth: 'frown' })}
