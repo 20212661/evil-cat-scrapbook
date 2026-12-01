@@ -39,12 +39,15 @@ watch(() => !!props.video, lockScroll)
     <Transition name="fade">
       <div
         v-if="video"
-        class="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-[rgba(32,24,20,0.86)] p-3 backdrop-blur-sm sm:p-6"
+        class="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-[rgba(32,24,20,0.86)] p-3 sm:p-6"
         role="dialog"
         aria-modal="true"
         :aria-label="video.title"
         @click.self="emit('close')"
       >
+        <!-- 毛玻璃要单独铺一层：加在弹窗自己身上时，手机端"固定在底部"的上/下一段按钮会改成贴着内容排，
+             竖屏视频比屏幕高，按钮就一直压在字幕卡上。这一层不接鼠标事件，点背景照常关闭 -->
+        <div class="pointer-events-none fixed inset-0 -z-10 backdrop-blur-sm" aria-hidden="true" />
         <button
           type="button"
           class="absolute right-4 top-4 z-[2] inline-flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(255,253,248,0.9)] text-[#51423B] shadow-lg transition-transform hover:rotate-90 sm:right-6 sm:top-6"
