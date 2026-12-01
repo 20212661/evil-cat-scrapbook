@@ -5,6 +5,7 @@ import { publicApi } from '@/api/public'
 import { useAsync } from '@/composables/useAsync'
 import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import DiaryCard from '@/components/diary/DiaryCard.vue'
+import VideoCard from '@/components/video/VideoCard.vue'
 import StickyNote from '@/components/deco/StickyNote.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import Scribble from '@/components/deco/Scribble.vue'
@@ -56,6 +57,9 @@ onMounted(() => { if (home.value) dropIn() })
           <RouterLink to="/memories" class="stat-stamp" style="--rot: -2deg; --stamp-color: var(--color-sun-deep)">
             <b>{{ home.stats.memoryCount }}</b><span>个纪念日</span>
           </RouterLink>
+          <RouterLink v-if="home.stats.videoCount" to="/videos" class="stat-stamp" style="--rot: 4deg; --stamp-color: var(--color-kraft-deep)">
+            <b>{{ home.stats.videoCount }}</b><span>段视频</span>
+          </RouterLink>
         </div>
       </section>
 
@@ -104,6 +108,19 @@ onMounted(() => { if (home.value) dropIn() })
         <div v-else class="grid gap-9 sm:grid-cols-2 sm:gap-8">
           <div v-for="(entry, i) in home.recentDiaries" :key="entry.id" data-drop>
             <DiaryCard :entry="entry" :index="i" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 最近的视频：点了直接跳去影院放映 -->
+      <section v-if="home.videos?.length" class="mt-20">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <h2 class="section-title" style="--marker: var(--color-sage)"><img src="/stickers/zoomies.svg" alt="">最近的视频</h2>
+          <RouterLink to="/videos" class="cute link-hand ml-auto shrink-0 text-[15px]">去猫咪影院 →</RouterLink>
+        </div>
+        <div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div v-for="(v, i) in home.videos" :key="v.id" :class="{ 'hidden lg:block': i === 2 }" data-drop>
+            <VideoCard :video="v" :index="i + 1" compact @play="$router.push({ path: '/videos', query: { v: String(v.id) } })" />
           </div>
         </div>
       </section>

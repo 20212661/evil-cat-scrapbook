@@ -8,6 +8,7 @@ import { ElMessage } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 import type { UploadRequestOptions } from 'element-plus'
 import { adminApi } from '@/api/admin'
+import { MAX_VIDEO_MB } from '@/utils/video'
 
 const props = withDefaults(defineProps<{
   modelValue: string
@@ -30,8 +31,11 @@ function validate(file: File) {
     ElMessage.warning('只支持 jpg / png / webp / gif / svg 图片')
     return false
   }
-  if (file.size > 60 * 1024 * 1024) {
-    ElMessage.warning('文件不能超过 60MB')
+  const limit = props.type === 'video' ? MAX_VIDEO_MB : 60
+  if (file.size > limit * 1024 * 1024) {
+    ElMessage.warning(props.type === 'video'
+      ? `视频不能超过 ${MAX_VIDEO_MB}MB，长视频建议先压缩，或者传到 B 站后在「猫咪影院」里贴链接`
+      : '文件不能超过 60MB')
     return false
   }
   return true

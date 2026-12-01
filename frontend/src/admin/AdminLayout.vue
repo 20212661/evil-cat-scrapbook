@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import 'element-plus/es/components/message-box/style/css'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
-import { Message, Notebook, Odometer, Picture, Postcard, Present, Stamp } from '@element-plus/icons-vue'
+import { Message, Notebook, Odometer, Picture, Postcard, Present, Stamp, VideoCamera } from '@element-plus/icons-vue'
 import { adminApi } from '@/api/admin'
 import { clearAdminToken } from '@/composables/useAdminAuth'
 import PawIcon from '@/components/deco/PawIcon.vue'
@@ -16,6 +16,7 @@ const menu = [
   { path: '/admin/dashboard', label: '仪表盘', icon: Odometer },
   { path: '/admin/diary', label: '猫咪日记', icon: Notebook },
   { path: '/admin/photos', label: '照片墙', icon: Picture },
+  { path: '/admin/videos', label: '猫咪影院', icon: VideoCamera },
   { path: '/admin/memories', label: '成长纪念册', icon: Present },
   { path: '/admin/stickers', label: '表情包', icon: Stamp },
   { path: '/admin/guestbook', label: '猫咪信箱', icon: Message },

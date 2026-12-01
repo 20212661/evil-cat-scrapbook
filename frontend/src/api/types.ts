@@ -71,6 +71,28 @@ export interface Photo {
   sortOrder: number
 }
 
+export type VideoSource = 'upload' | 'bilibili'
+
+/** 猫咪影院里的一段视频：上传的文件，或者 B 站视频（只存 BV 号） */
+export interface CatVideo {
+  id?: number
+  title: string
+  description: string
+  sourceType: VideoSource
+  videoUrl: string | null
+  bvid: string | null
+  biliPage: number
+  coverUrl: string | null
+  durationSec: number | null
+  width: number | null
+  height: number | null
+  tagName: string
+  takenAt: string | null
+  likes: number
+  sortOrder: number
+  published: boolean
+}
+
 export type MilestoneType = 'first_meeting' | 'first_home' | 'birthday' | 'growth' | 'other'
 
 export interface MemoryItem {
@@ -108,6 +130,7 @@ export interface HomeData {
   profile: CatProfile
   recentDiaries: DiaryEntry[]
   photos: Photo[]
+  videos: CatVideo[]
   stats: Record<string, number>
 }
 
@@ -117,6 +140,7 @@ export interface AdminStats {
   photos: number
   memories: number
   stickers: number
+  videos: number
   pendingMessages: number
   totalLikes: number
 }

@@ -12,8 +12,9 @@ spring:
     active: dev
   servlet:
     multipart:
-      max-file-size: 60MB
-      max-request-size: 70MB
+      # 单个视频最多 100MB（约 30 秒到 1 分钟的手机原片）；更长的视频建议放 B 站再贴链接，省服务器硬盘和流量
+      max-file-size: 105MB
+      max-request-size: 110MB
 
 mybatis-plus:
   configuration:
@@ -29,7 +30,7 @@ app:
   upload:
     # 相对程序工作目录；上线后建议换成绝对路径，并挂载到容器外做持久化
     dir: ./uploads
-    max-size: 52428800
+    max-size: 104857600
     allowed-extensions: jpg,jpeg,png,webp,gif,svg,mp4,webm,mov
   admin:
     # 默认密码 meow1234 的 SHA-256。改密码：用新密码的 SHA-256 替换这一串，或用环境变量 ADMIN_PASSWORD_HASH 覆盖

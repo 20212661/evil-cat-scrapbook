@@ -32,6 +32,7 @@ declare module 'vue' {
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
     ElOption: typeof import('element-plus/es')['ElOption']
     ElPagination: typeof import('element-plus/es')['ElPagination']
+    ElProgress: typeof import('element-plus/es')['ElProgress']
     ElRadioButton: typeof import('element-plus/es')['ElRadioButton']
     ElRadioGroup: typeof import('element-plus/es')['ElRadioGroup']
     ElSelect: typeof import('element-plus/es')['ElSelect']
@@ -64,6 +65,8 @@ declare module 'vue' {
     SiteHeader: typeof import('./../components/layout/SiteHeader.vue')['default']
     StickyNote: typeof import('./../components/deco/StickyNote.vue')['default']
     ThemeToggle: typeof import('./../components/layout/ThemeToggle.vue')['default']
+    VideoCard: typeof import('./../components/video/VideoCard.vue')['default']
+    VideoPlayer: typeof import('./../components/video/VideoPlayer.vue')['default']
     WashiTape: typeof import('./../components/deco/WashiTape.vue')['default']
   }
   export interface GlobalDirectives {

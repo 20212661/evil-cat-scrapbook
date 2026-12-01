@@ -1,5 +1,5 @@
 import { api } from './client'
-import type { CatProfile, DiaryDetail, DiaryEntry, GuestbookMessage, HomeData, MemoryItem, PageResult, Photo, Sticker } from './types'
+import type { CatProfile, CatVideo, DiaryDetail, DiaryEntry, GuestbookMessage, HomeData, MemoryItem, PageResult, Photo, Sticker } from './types'
 
 export const publicApi = {
   profile: () => api.get<CatProfile>('/api/profile'),
@@ -13,6 +13,9 @@ export const publicApi = {
 
   photos: () => api.get<Photo[]>('/api/photos'),
   likePhoto: (id: number) => api.post<number>(`/api/photos/${id}/like`),
+
+  videos: () => api.get<CatVideo[]>('/api/videos'),
+  likeVideo: (id: number) => api.post<number>(`/api/videos/${id}/like`),
 
   memories: () => api.get<MemoryItem[]>('/api/memories'),
   randomMemory: () => api.get<MemoryItem | null>('/api/memories/random'),

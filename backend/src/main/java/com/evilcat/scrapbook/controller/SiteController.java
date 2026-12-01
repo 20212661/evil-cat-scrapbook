@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.evilcat.scrapbook.common.Result;
 import com.evilcat.scrapbook.entity.CatProfile;
+import com.evilcat.scrapbook.entity.CatVideo;
 import com.evilcat.scrapbook.entity.DiaryEntry;
 import com.evilcat.scrapbook.entity.Photo;
 import com.evilcat.scrapbook.service.CatProfileService;
@@ -16,6 +17,7 @@ import com.evilcat.scrapbook.service.DiaryService;
 import com.evilcat.scrapbook.service.MemoryService;
 import com.evilcat.scrapbook.service.PhotoService;
 import com.evilcat.scrapbook.service.StickerService;
+import com.evilcat.scrapbook.service.VideoService;
 
 /** 前台站点级接口：猫咪资料、首页聚合数据。 */
 @RestController
@@ -23,7 +25,7 @@ import com.evilcat.scrapbook.service.StickerService;
 public class SiteController {
 
     public record HomeData(CatProfile profile, List<DiaryEntry> recentDiaries, List<Photo> photos,
-                           Map<String, Long> stats) {
+                           List<CatVideo> videos, Map<String, Long> stats) {
     }
 
     private final CatProfileService profileService;
@@ -31,14 +33,16 @@ public class SiteController {
     private final PhotoService photoService;
     private final MemoryService memoryService;
     private final StickerService stickerService;
+    private final VideoService videoService;
 
     public SiteController(CatProfileService profileService, DiaryService diaryService, PhotoService photoService,
-                          MemoryService memoryService, StickerService stickerService) {
+                          MemoryService memoryService, StickerService stickerService, VideoService videoService) {
         this.profileService = profileService;
         this.diaryService = diaryService;
         this.photoService = photoService;
         this.memoryService = memoryService;
         this.stickerService = stickerService;
+        this.videoService = videoService;
     }
 
     @GetMapping("/profile")
@@ -57,7 +61,9 @@ public class SiteController {
                 "diaryCount", published,
                 "photoCount", photoService.count(),
                 "memoryCount", memoryService.count(),
-                "stickerCount", stickerService.count());
-        return Result.ok(new HomeData(profileService.get(), diaryService.recent(2), photos, stats));
+                "stickerCount", stickerService.count(),
+                "videoCount", videoService.lambdaQuery().eq(CatVideo::getPublished, true).count());
+        return Result.ok(new HomeData(profileService.get(), diaryService.recent(2), photos, videoService.recent(3),
+                stats));
     }
 }

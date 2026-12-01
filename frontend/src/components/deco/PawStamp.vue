@@ -6,7 +6,7 @@ import { publicApi } from '@/api/public'
 
 const props = withDefaults(defineProps<{
   count: number
-  type: 'diary' | 'photo'
+  type: 'diary' | 'photo' | 'video'
   id: number
   label?: string
   /** 放在浅色拍立得上时用深色字 */
@@ -50,7 +50,9 @@ async function stamp() {
     stamps.value = stamps.value.filter((s) => s.id !== id)
   }, 900)
   try {
-    const n = props.type === 'diary' ? await publicApi.likeDiary(props.id) : await publicApi.likePhoto(props.id)
+    const n = props.type === 'diary' ? await publicApi.likeDiary(props.id)
+      : props.type === 'video' ? await publicApi.likeVideo(props.id)
+        : await publicApi.likePhoto(props.id)
     local.value = n
     emit('liked', n)
   } catch {

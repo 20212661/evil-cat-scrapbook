@@ -79,3 +79,24 @@ CREATE TABLE IF NOT EXISTS guestbook_message (
     reply        VARCHAR(1000),
     created_at   TIMESTAMP
 );
+
+-- 猫咪影院：上传的视频文件，或者 B 站视频（只存 BV 号，前台嵌入播放器）
+CREATE TABLE IF NOT EXISTS cat_video (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title         VARCHAR(200)  NOT NULL,
+    description   VARCHAR(1000),
+    source_type   VARCHAR(16)   DEFAULT 'upload' NOT NULL,
+    video_url     VARCHAR(512),
+    bvid          VARCHAR(32),
+    bili_page     INT           DEFAULT 1,
+    cover_url     VARCHAR(512),
+    duration_sec  INT,
+    width         INT,
+    height        INT,
+    tag_name      VARCHAR(64),
+    taken_at      DATE,
+    likes         INT           DEFAULT 0 NOT NULL,
+    sort_order    INT           DEFAULT 0,
+    published     BOOLEAN       DEFAULT TRUE NOT NULL,
+    created_at    TIMESTAMP
+);

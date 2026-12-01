@@ -1,6 +1,6 @@
 import { api } from './client'
 import type {
-  AdminStats, CatProfile, DiaryEntry, GuestbookMessage, MemoryItem, PageResult, Photo, Sticker, UploadedFile,
+  AdminStats, CatProfile, CatVideo, DiaryEntry, GuestbookMessage, MemoryItem, PageResult, Photo, Sticker, UploadedFile,
 } from './types'
 
 export const adminApi = {
@@ -17,6 +17,8 @@ export const adminApi = {
     form.append('file', file)
     return api.raw
       .post<{ code: number; message: string; data: UploadedFile }>('/api/admin/upload', form, {
+        // 视频可能要传好几分钟，上传不设超时
+        timeout: 0,
         onUploadProgress: (e) => onProgress?.(e.total ? Math.round((e.loaded / e.total) * 100) : 0),
       })
       .then((r) => {
@@ -44,6 +46,14 @@ export const adminApi = {
     update: (id: number, data: Partial<Photo>) => api.put<Photo>(`/api/admin/photos/${id}`, data),
     remove: (id: number) => api.delete<void>(`/api/admin/photos/${id}`),
     reorder: (items: { id: number; sortOrder: number }[]) => api.put<void>('/api/admin/photos/sort', items),
+  },
+
+  videos: {
+    list: () => api.get<CatVideo[]>('/api/admin/videos'),
+    create: (data: Partial<CatVideo>) => api.post<CatVideo>('/api/admin/videos', data),
+    update: (id: number, data: Partial<CatVideo>) => api.put<CatVideo>(`/api/admin/videos/${id}`, data),
+    remove: (id: number) => api.delete<void>(`/api/admin/videos/${id}`),
+    reorder: (items: { id: number; sortOrder: number }[]) => api.put<void>('/api/admin/videos/sort', items),
   },
 
   memories: {

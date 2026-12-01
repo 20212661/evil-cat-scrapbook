@@ -20,7 +20,8 @@ const cards = computed(() => [
   { label: '已发表日记', value: stats.value?.publishedDiaries ?? 0, to: '/admin/diary', tone: 'sun' as const, rot: -2 },
   { label: '草稿', value: stats.value?.draftDiaries ?? 0, to: '/admin/diary', tone: 'card' as const, rot: 1.5 },
   { label: '照片', value: stats.value?.photos ?? 0, to: '/admin/photos', tone: 'rose' as const, rot: -1 },
-  { label: '纪念', value: stats.value?.memories ?? 0, to: '/admin/memories', tone: 'sage' as const, rot: 2 },
+  { label: '视频', value: stats.value?.videos ?? 0, to: '/admin/videos', tone: 'sage' as const, rot: 2 },
+  { label: '纪念', value: stats.value?.memories ?? 0, to: '/admin/memories', tone: 'card' as const, rot: -1 },
   { label: '贴纸', value: stats.value?.stickers ?? 0, to: '/admin/stickers', tone: 'sun' as const, rot: -1.5 },
   { label: '猫爪总数', value: stats.value?.totalLikes ?? 0, to: '/admin/diary', tone: 'rose' as const, rot: 1 },
 ])
@@ -28,7 +29,7 @@ const cards = computed(() => [
 
 <template>
   <div class="space-y-8">
-    <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
+    <div class="grid grid-cols-2 gap-5 sm:grid-cols-4 xl:grid-cols-7">
       <RouterLink v-for="c in cards" :key="c.label" :to="c.to" class="block transition-transform hover:-translate-y-1">
         <StickyNote :tone="c.tone" :rotate="c.rot" class="!p-4 text-center">
           <p class="hand text-[44px] leading-none">{{ c.value }}</p>
@@ -81,6 +82,7 @@ const cards = computed(() => [
       <div class="flex flex-wrap gap-3">
         <RouterLink to="/admin/diary/new" class="btn-hand btn-hand-outline !text-[14px]">✎ 写一篇新日记</RouterLink>
         <RouterLink to="/admin/photos" class="btn-hand btn-hand-outline !text-[14px]">▣ 上传照片</RouterLink>
+        <RouterLink to="/admin/videos" class="btn-hand btn-hand-outline !text-[14px]">▶ 添加视频</RouterLink>
         <RouterLink to="/admin/profile" class="btn-hand btn-hand-outline !text-[14px]">☰ 编辑本喵资料</RouterLink>
         <RouterLink to="/admin/memories" class="btn-hand btn-hand-outline !text-[14px]">⚑ 添加成长纪念</RouterLink>
       </div>

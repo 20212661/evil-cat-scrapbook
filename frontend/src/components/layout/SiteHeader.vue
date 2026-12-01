@@ -11,6 +11,7 @@ const nav = [
   { to: '/about', label: '关于本喵', tone: 'rose' },
   { to: '/diary', label: '猫咪日记', tone: 'sage' },
   { to: '/gallery', label: '照片墙', tone: 'kraft' },
+  { to: '/videos', label: '影院', tone: 'sun' },
   { to: '/memories', label: '成长纪念册', tone: 'rose' },
   { to: '/stickers', label: '表情包', tone: 'sage' },
   { to: '/guestbook', label: '信箱', tone: 'kraft' },
