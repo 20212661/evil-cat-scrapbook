@@ -85,11 +85,11 @@ async function drawRandom() {
         v-for="(m, i) in memories"
         :key="m.id"
         class="relative mb-12 sm:w-1/2 sm:pr-14"
-        :class="i % 2 ? 'sm:ml-auto sm:pl-14 sm:pr-0' : ''"
+        :class="[i % 2 ? 'sm:ml-auto sm:pl-14 sm:pr-0' : '', i > 0 ? 'sm:-mt-52' : '']"
       >
         <span
-          class="absolute -left-[41px] top-8 h-4 w-4 rounded-full bg-rose shadow-[0_0_0_4px_var(--color-paper)] sm:top-10"
-          :class="i % 2 ? 'sm:-left-2' : 'sm:-right-2'"
+          class="absolute -left-[42px] top-8 h-5 w-5 rounded-full border-[3px] border-[var(--color-card)] bg-rose shadow-[0_0_0_3px_var(--color-rose-deep)] sm:top-10"
+          :class="i % 2 ? 'sm:-left-2.5' : 'sm:left-auto sm:-right-2.5'"
           aria-hidden="true"
         />
         <div class="relative">
@@ -112,7 +112,7 @@ async function drawRandom() {
                 <span class="tag !border-transparent !bg-[var(--color-paper-deep)] !text-[#7B6A5F]">{{ MILESTONES[m.milestoneType] ?? '纪念' }}</span>
               </div>
               <h3 class="hand mt-2 text-[26px] leading-tight">{{ m.title }}</h3>
-              <p class="cute mt-1 text-[15px] leading-relaxed opacity-80">{{ m.description }}</p>
+              <p class="cute mt-1.5 text-[15px] leading-relaxed opacity-85">{{ m.description }}</p>
             </div>
           </div>
         </div>

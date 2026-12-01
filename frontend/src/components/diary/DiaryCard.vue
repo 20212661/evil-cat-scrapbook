@@ -38,12 +38,12 @@ void props
             decoding="async"
           >
           <div class="px-1 pt-3">
-            <div class="cute flex items-center justify-between text-[13px] opacity-70">
+            <div class="cute flex items-center justify-between text-[13px] opacity-80">
               <span>{{ formatDateWithWeekday(entry.diaryDate) }}</span>
               <span class="text-lg leading-none">{{ entry.mood }} {{ entry.weather }}</span>
             </div>
             <h3 class="hand mt-1 text-[26px] leading-tight transition-colors group-hover:text-rose-deep">{{ entry.title }}</h3>
-            <p class="cute mt-1 line-clamp-2 text-[14px] leading-relaxed opacity-75">{{ excerpt(entry.content, 64) }}</p>
+            <p class="cute mt-1.5 line-clamp-2 text-[15px] leading-relaxed opacity-85">{{ excerpt(entry.content, 64) }}</p>
             <div class="mt-2 flex items-center justify-between">
               <span class="tag !border-transparent !bg-[var(--color-paper-deep)] !text-[#7B6A5F]">
                 {{ entry.layoutJson ? '手账页' : '日记' }}

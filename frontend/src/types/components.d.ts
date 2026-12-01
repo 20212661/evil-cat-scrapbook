@@ -12,6 +12,8 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppPawTrail: typeof import('./../components/deco/AppPawTrail.vue')['default']
+    BackToTop: typeof import('./../components/layout/BackToTop.vue')['default']
+    DeskDecor: typeof import('./../components/layout/DeskDecor.vue')['default']
     DiaryCard: typeof import('./../components/diary/DiaryCard.vue')['default']
     DoodleCat: typeof import('./../components/deco/DoodleCat.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']

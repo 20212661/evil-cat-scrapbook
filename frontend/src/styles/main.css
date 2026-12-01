@@ -18,7 +18,7 @@
   --color-sun-deep: #E6C978;
   --color-ink: #51423B;
   --color-ink-soft: #7B6A5F;
-  --color-ink-faint: #A3948A;
+  --color-ink-faint: #968679;
   --color-line: #D8CAB3;
   --color-card: #FFFDF8;
   --color-desk: #DFC7A3;
@@ -298,6 +298,63 @@ html:root {
     border: 1px solid var(--color-line);
   }
 
+  /* ---------- 小节标题：荧光笔划过的手写字 ---------- */
+  .section-title {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-hand);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--color-ink);
+    white-space: nowrap;
+    z-index: 0;
+  }
+  @media (min-width: 640px) { .section-title { font-size: 34px; } }
+  .section-title::after {
+    content: "";
+    position: absolute;
+    left: 34px;
+    right: -10px;
+    bottom: -2px;
+    height: 13px;
+    z-index: -1;
+    background: var(--marker, var(--color-sun));
+    opacity: 0.75;
+    border-radius: 3px 10px 4px 12px;
+    transform: rotate(-1.2deg);
+  }
+  .section-title img { width: 28px; height: 28px; flex-shrink: 0; transform: rotate(-10deg); }
+  html.night .section-title::after { opacity: 0.55; }
+
+  /* ---------- 手绘分割线 ---------- */
+  .dash-rule {
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Cpath d='M0 5 Q7.5 0 15 5 T30 5 T45 5 T60 5' fill='none' stroke='%23C48481' stroke-width='1.6' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 60px 10px;
+  }
+
+  /* ---------- 首页统计印章 ---------- */
+  .stat-stamp {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: 8px 14px 7px;
+    border: 2px dashed var(--stamp-color, var(--color-rose-deep));
+    border-radius: 14px;
+    color: var(--stamp-color, var(--color-rose-deep));
+    background: color-mix(in srgb, var(--color-card) 55%, transparent);
+    transform: rotate(var(--rot, -3deg));
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .stat-stamp:hover { transform: rotate(0deg) scale(1.06); }
+  .stat-stamp b { font-family: var(--font-hand); font-weight: normal; font-size: 32px; line-height: 1; }
+  .stat-stamp span { font-family: var(--font-cute); font-size: 13px; margin-top: 3px; color: var(--color-ink-soft); }
+
   .link-hand {
     text-decoration: underline wavy var(--color-rose) 1.5px;
     text-underline-offset: 5px;
@@ -308,10 +365,10 @@ html:root {
   /* ---------- 笔记本索引标签（导航） ---------- */
   .tab {
     font-family: var(--font-hand);
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1;
     color: var(--color-ink);
-    padding: 9px 16px 20px;
+    padding: 10px 18px 20px;
     border-radius: 8px 8px 0 0;
     background: var(--tab-color, var(--color-kraft));
     box-shadow: 0 -2px 6px -2px rgba(60, 45, 30, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.06);

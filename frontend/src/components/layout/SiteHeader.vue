@@ -22,7 +22,7 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <header class="relative z-[3] mx-auto w-full max-w-5xl px-3 pt-5 sm:px-6 sm:pt-7">
+  <header class="relative z-[3] mx-auto w-full max-w-6xl px-3 pt-5 sm:px-6 sm:pt-7">
     <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-1 sm:px-4">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <RouterLink to="/" class="group inline-flex items-center gap-2">

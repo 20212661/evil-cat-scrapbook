@@ -4,14 +4,17 @@ import SiteHeader from './SiteHeader.vue'
 import SiteFooter from './SiteFooter.vue'
 import PaperSheet from './PaperSheet.vue'
 import PeekingCat from '@/components/deco/PeekingCat.vue'
+import DeskDecor from './DeskDecor.vue'
+import BackToTop from './BackToTop.vue'
 
 const route = useRoute()
 </script>
 
 <template>
   <div class="relative flex min-h-screen flex-col pb-14">
+    <DeskDecor />
     <SiteHeader />
-    <main class="relative mx-auto w-full max-w-5xl px-3 sm:px-6">
+    <main class="relative z-[1] mx-auto w-full max-w-6xl flex-1 px-3 sm:px-6">
       <PaperSheet>
         <template #edge>
           <!-- 页面加载时，猫咪从纸的边缘探出脑袋 -->
@@ -25,5 +28,6 @@ const route = useRoute()
       </PaperSheet>
     </main>
     <SiteFooter />
+    <BackToTop />
   </div>
 </template>

@@ -8,6 +8,7 @@ defineProps<{ title: string; latin?: string; desc?: string }>()
     <Scribble variant="underline" class="absolute -top-3 right-0 w-16 rotate-12 text-rose-deep opacity-80 sm:right-4" />
     <h1 class="hand relative z-[1] text-[42px] leading-tight text-ink sm:text-[54px]">{{ title }}</h1>
     <p v-if="latin" class="latin -mt-1 text-2xl text-rose-deep">{{ latin }}</p>
-    <p v-if="desc" class="cute mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{{ desc }}</p>
+    <p v-if="desc" class="cute mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-soft">{{ desc }}</p>
+    <div class="dash-rule mt-6 w-full max-w-xs opacity-80" aria-hidden="true" />
   </header>
 </template>
