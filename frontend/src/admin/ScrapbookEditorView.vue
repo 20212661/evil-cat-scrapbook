@@ -14,9 +14,17 @@ import { adminApi } from '@/api/admin'
 import type { DiaryEntry, Photo, Sticker } from '@/api/types'
 import { formatDateWithWeekday } from '@/utils/format'
 import { FONT_CUTE, FONT_HAND, FONT_LATIN, INK, PAGE_H, PAGE_W, ROSE } from '@/constants/scrapbook'
+import { enableCjkWrap } from '@/utils/fabricText'
 import ScrapbookViewer from '@/components/scrapbook/ScrapbookViewer.vue'
 
 type ToolTab = 'photo' | 'sticker' | 'tape' | 'text' | 'stamp'
+const TOOLS: { value: ToolTab; label: string }[] = [
+  { value: 'photo', label: '照片' },
+  { value: 'sticker', label: '贴纸' },
+  { value: 'tape', label: '胶带' },
+  { value: 'text', label: '文字' },
+  { value: 'stamp', label: '印章' },
+]
 interface TapeStyle { name: string; color: string; pattern: 'dots' | 'stripes' | 'diag' | 'grid' }
 
 const PAPERS = [
@@ -93,6 +101,7 @@ async function restore(json: string) {
   busy = true
   try {
     await canvas!.loadFromJSON(json)
+    enableCjkWrap(canvas!, json)
     canvas!.discardActiveObject()
     canvas!.renderAll()
   } finally {
@@ -268,7 +277,7 @@ function addText(kind: 'hand' | 'body' | 'latin') {
   }[kind]
   const t = new fabric.Textbox(cfg.text, {
     left: 80, top: PAGE_H * 0.42, width: cfg.width, fontSize: cfg.fontSize, fontFamily: cfg.fontFamily,
-    fill: cfg.fill, lineHeight: cfg.lineHeight,
+    fill: cfg.fill, lineHeight: cfg.lineHeight, splitByGrapheme: kind !== 'latin',
   })
   canvas.add(t)
   canvas.setActiveObject(t)
@@ -280,6 +289,7 @@ function addBodyFromEntry() {
   if (!canvas || !entry.value?.content) return
   const t = new fabric.Textbox(entry.value.content, {
     left: 84, top: PAGE_H * 0.45, width: PAGE_W - 168, fontSize: 22, fontFamily: FONT_CUTE, fill: INK, lineHeight: 1.8,
+    splitByGrapheme: true,
   })
   canvas.add(t)
   canvas.setActiveObject(t)
@@ -366,6 +376,7 @@ async function buildStarter(e: DiaryEntry) {
     }
     const title = new fabric.Textbox(e.title, {
       left: 84, top: y, width: PAGE_W - 168, fontSize: 50, fontFamily: FONT_HAND, fill: INK, lineHeight: 1.2,
+      splitByGrapheme: true,
     })
     canvas.add(title)
     const date = formatDateWithWeekday(e.diaryDate)
@@ -476,6 +487,7 @@ onMounted(async () => {
     busy = true
     try {
       await canvas.loadFromJSON(e.layoutJson)
+      enableCjkWrap(canvas, e.layoutJson)
     } catch {
       await buildStarter(e)
       dirty.value = true
@@ -559,13 +571,20 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
     <div class="flex min-h-0 flex-1">
       <!-- 左：素材 -->
       <aside class="flex w-64 shrink-0 flex-col border-r border-[var(--color-line)]">
-        <el-tabs v-model="toolTab" class="shrink-0 px-1 [&_.el-tabs__item]:!h-9 [&_.el-tabs__item]:!px-1.5 [&_.el-tabs__item]:!text-[12px] [&_.el-tabs__nav-wrap]:!is-show [&_.el-tabs__header]:!mb-0">
-          <el-tab-pane label="照片" name="photo" />
-          <el-tab-pane label="贴纸" name="sticker" />
-          <el-tab-pane label="胶带" name="tape" />
-          <el-tab-pane label="文字" name="text" />
-          <el-tab-pane label="印章" name="stamp" />
-        </el-tabs>
+        <div class="flex shrink-0 gap-1 border-b border-[var(--color-line)] px-2 py-1.5" role="tablist" aria-label="素材类型">
+          <button
+            v-for="t in TOOLS"
+            :key="t.value"
+            type="button"
+            role="tab"
+            :aria-selected="toolTab === t.value"
+            class="cute flex-1 rounded-md px-1 py-1.5 text-[12px] leading-none transition-colors"
+            :class="toolTab === t.value ? 'bg-[var(--color-ink)] text-[var(--color-paper)]' : 'text-ink-soft hover:bg-[var(--color-paper-deep)] hover:text-ink'"
+            @click="toolTab = t.value"
+          >
+            {{ t.label }}
+          </button>
+        </div>
         <div class="min-h-0 flex-1 overflow-y-auto p-3">
           <template v-if="toolTab === 'photo'">
             <p class="cute mb-2 text-[12px] text-ink-faint">点一下就放到页面中间</p>

@@ -288,9 +288,9 @@ public class SeedService implements ApplicationRunner {
                 {"type":"image","src":"/uploads/seed/sleeping.svg","left":120,"top":76,"width":800,"height":600,"scaleX":0.6,"scaleY":0.6,"angle":-2},
                 {"type":"rect","left":296,"top":30,"width":128,"height":34,"fill":"rgba(219,163,160,0.78)","angle":-6},
                 {"type":"rect","left":86,"top":448,"width":110,"height":30,"fill":"rgba(168,181,154,0.78)","angle":42},
-                {"type":"textbox","text":"今天睡了很久很久","left":84,"top":522,"width":560,"fontSize":46,"fontFamily":"%HAND%","fill":"#51423B","lineHeight":1.2},
-                {"type":"textbox","text":"睡觉才是猫生头等大事。","left":86,"top":600,"width":540,"fontSize":28,"fontFamily":"%BODY%","fill":"#51423B","lineHeight":1.6},
-                {"type":"textbox","text":"早上在床尾睡，中午挪到沙发，下午跟着太阳挪到了飘窗。主人叫我，我假装听不见。\\n当一只猫，专注是很重要的。","left":86,"top":656,"width":520,"fontSize":22,"fontFamily":"%BODY%","fill":"#6B615A","lineHeight":1.7},
+                {"type":"textbox","text":"今天睡了很久很久","left":84,"top":522,"width":560,"fontSize":46,"fontFamily":"%HAND%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.2},
+                {"type":"textbox","text":"睡觉才是猫生头等大事。","left":86,"top":600,"width":540,"fontSize":28,"fontFamily":"%BODY%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.6},
+                {"type":"textbox","text":"早上在床尾睡，中午挪到沙发，下午跟着太阳挪到了飘窗。主人叫我，我假装听不见。\\n当一只猫，专注是很重要的。","left":86,"top":656,"width":520,"fontSize":22,"fontFamily":"%BODY%","fill":"#6B615A","splitByGrapheme":true,"lineHeight":1.7},
                 {"type":"image","src":"/stickers/sleep.svg","left":522,"top":752,"width":240,"height":240,"scaleX":0.7,"scaleY":0.7,"angle":8},
                 {"type":"rect","left":74,"top":846,"width":210,"height":56,"fill":"transparent","stroke":"#DBA3A0","strokeWidth":3,"angle":-6,"rx":8},
                 {"type":"textbox","text":"12.01 · 星期二","left":92,"top":858,"width":190,"fontSize":28,"fontFamily":"%HAND%","fill":"#DBA3A0","angle":-6}
@@ -303,12 +303,12 @@ public class SeedService implements ApplicationRunner {
               "version": "6.9.1",
               "background": "#F6F0E4",
               "objects": [
-                {"type":"textbox","text":"发现了新的\\n秘密基地","left":78,"top":64,"width":560,"fontSize":54,"fontFamily":"%HAND%","fill":"#51423B","lineHeight":1.15},
+                {"type":"textbox","text":"发现了新的\\n秘密基地","left":78,"top":64,"width":560,"fontSize":54,"fontFamily":"%HAND%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.15},
                 {"type":"rect","left":84,"top":330,"width":552,"height":414,"fill":"#FFFDF8","angle":2,"rx":2,"shadow":"rgba(81,66,59,0.28) 6px 10px 16px"},
                 {"type":"image","src":"/uploads/seed/box.svg","left":108,"top":354,"width":800,"height":600,"scaleX":0.63,"scaleY":0.63,"angle":2},
                 {"type":"rect","left":300,"top":312,"width":130,"height":34,"fill":"rgba(168,181,154,0.8)","angle":4},
                 {"type":"image","src":"/stickers/box.svg","left":66,"top":772,"width":240,"height":240,"scaleX":0.75,"scaleY":0.75,"angle":-8},
-                {"type":"textbox","text":"这个纸箱现在归我了。","left":268,"top":800,"width":400,"fontSize":30,"fontFamily":"%HAND%","fill":"#51423B","lineHeight":1.3},
+                {"type":"textbox","text":"这个纸箱现在归我了。","left":268,"top":800,"width":400,"fontSize":30,"fontFamily":"%HAND%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.3},
                 {"type":"rect","left":494,"top":862,"width":170,"height":54,"fill":"transparent","stroke":"#DBA3A0","strokeWidth":3,"angle":-5,"rx":8},
                 {"type":"textbox","text":"11.30 · 星期一","left":508,"top":873,"width":160,"fontSize":26,"fontFamily":"%HAND%","fill":"#DBA3A0","angle":-5}
               ]

@@ -5,6 +5,7 @@
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { PAGE_H, PAGE_W } from '@/constants/scrapbook'
+import { enableCjkWrap } from '@/utils/fabricText'
 
 const props = defineProps<{ layoutJson: string }>()
 
@@ -35,6 +36,7 @@ async function render() {
   try {
     await canvas.loadFromJSON(props.layoutJson)
     if (mine !== seq) return
+    enableCjkWrap(canvas, props.layoutJson)
     canvas.renderAll()
     fit()
   } catch (e) {
