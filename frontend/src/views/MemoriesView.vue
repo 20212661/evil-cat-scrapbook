@@ -8,6 +8,7 @@ import { formatFullDate } from '@/utils/format'
 import PageHeading from '@/components/PageHeading.vue'
 import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const { data: memories, loading, error } = useAsync(() => publicApi.memories())
@@ -78,6 +79,7 @@ async function drawRandom() {
     </div>
 
     <EmptyDoodle v-if="error" message="纪念册的绳子断了，散了一地。" variant="box" />
+    <LoadingCat v-else-if="loading && !memories" text="正在翻纪念册…" />
     <EmptyDoodle v-else-if="!loading && !memories?.length" message="还没记下任何纪念 日，快来后台添加第一个吧。" variant="sit" />
 
     <ol v-else-if="memories" class="relative ml-3 border-l-2 border-dashed border-line pl-8 sm:ml-0 sm:border-l-0 sm:pl-0 sm:before:absolute sm:before:bottom-0 sm:before:left-1/2 sm:before:top-0 sm:before:border-l-2 sm:before:border-dashed sm:before:border-line">

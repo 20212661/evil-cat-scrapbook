@@ -8,6 +8,7 @@ import { paragraphs } from '@/utils/format'
 import ScrapbookViewer from '@/components/scrapbook/ScrapbookViewer.vue'
 import PawStamp from '@/components/deco/PawStamp.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const route = useRoute()
@@ -55,10 +56,7 @@ const showVideo = computed(() => !!entry.value && entry.value.mediaType === 'vid
       <span v-if="entry" class="cute text-[13px] text-ink-faint">第 {{ entry.id }} 页</span>
     </div>
 
-    <div v-if="loading && !detail" class="mx-auto max-w-[760px] space-y-4">
-      <div class="shimmer h-10 w-48 rounded" />
-      <div class="shimmer aspect-[3/4] w-full rounded" />
-    </div>
+    <LoadingCat v-if="loading && !detail" text="正在翻到这一页…" />
     <EmptyDoodle v-else-if="error" message="这一页被本喵叼去垫窝了。" variant="carry">
       <RouterLink to="/diary" class="btn-hand">回日记本</RouterLink>
     </EmptyDoodle>

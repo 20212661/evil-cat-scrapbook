@@ -8,7 +8,7 @@
 <template>
   <div class="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden xl:block" aria-hidden="true">
     <!-- 咖啡杯印 -->
-    <svg viewBox="0 0 120 120" class="absolute bottom-[12%] left-[3%] w-32 opacity-25" fill="none" stroke="var(--color-kraft-deep)">
+    <svg viewBox="0 0 120 120" class="absolute bottom-[32%] left-[3%] w-32 opacity-25" fill="none" stroke="var(--color-kraft-deep)">
       <circle cx="60" cy="60" r="44" stroke-width="7" stroke-dasharray="210 18 40 9" />
       <circle cx="60" cy="60" r="38" stroke-width="1.5" opacity=".6" />
     </svg>

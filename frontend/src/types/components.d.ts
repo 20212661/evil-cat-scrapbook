@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppPawTrail: typeof import('./../components/deco/AppPawTrail.vue')['default']
     BackToTop: typeof import('./../components/layout/BackToTop.vue')['default']
+    CornerCat: typeof import('./../components/deco/CornerCat.vue')['default']
     DeskDecor: typeof import('./../components/layout/DeskDecor.vue')['default']
     DiaryCard: typeof import('./../components/diary/DiaryCard.vue')['default']
     DoodleCat: typeof import('./../components/deco/DoodleCat.vue')['default']
@@ -43,7 +44,10 @@ declare module 'vue' {
     ElTag: typeof import('element-plus/es')['ElTag']
     ElUpload: typeof import('element-plus/es')['ElUpload']
     EmptyDoodle: typeof import('./../components/deco/EmptyDoodle.vue')['default']
+    FestivalDecor: typeof import('./../components/deco/FestivalDecor.vue')['default']
+    FestivalHat: typeof import('./../components/deco/FestivalHat.vue')['default']
     LetterCard: typeof import('./../components/guestbook/LetterCard.vue')['default']
+    LoadingCat: typeof import('./../components/deco/LoadingCat.vue')['default']
     PageHeading: typeof import('./../components/PageHeading.vue')['default']
     PaperSheet: typeof import('./../components/layout/PaperSheet.vue')['default']
     PawIcon: typeof import('./../components/deco/PawIcon.vue')['default']

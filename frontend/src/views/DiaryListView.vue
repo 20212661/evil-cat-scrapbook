@@ -6,6 +6,7 @@ import type { DiaryEntry } from '@/api/types'
 import { useAsync } from '@/composables/useAsync'
 import PageHeading from '@/components/PageHeading.vue'
 import DiaryCard from '@/components/diary/DiaryCard.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 import Scribble from '@/components/deco/Scribble.vue'
 
@@ -79,6 +80,7 @@ load(true)
     </div>
 
     <EmptyDoodle v-if="error" message="日记本的线松了，刷新一下试试？" variant="box" />
+    <LoadingCat v-else-if="loading && !entries.length" text="正在翻日记本…" />
     <EmptyDoodle v-else-if="!loading && !entries.length" message="这一年还没写日记，本喵太忙了（在睡觉）。" variant="sleep" />
 
     <div v-else class="relative grid gap-x-8 gap-y-12 sm:grid-cols-2">

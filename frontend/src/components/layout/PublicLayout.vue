@@ -6,6 +6,8 @@ import PaperSheet from './PaperSheet.vue'
 import PeekingCat from '@/components/deco/PeekingCat.vue'
 import DeskDecor from './DeskDecor.vue'
 import BackToTop from './BackToTop.vue'
+import CornerCat from '@/components/deco/CornerCat.vue'
+import FestivalDecor from '@/components/deco/FestivalDecor.vue'
 
 const route = useRoute()
 </script>
@@ -20,6 +22,7 @@ const route = useRoute()
           <!-- 页面加载时，猫咪从纸的边缘探出脑袋 -->
           <PeekingCat v-if="route.name === 'home'" />
         </template>
+        <FestivalDecor />
         <RouterView v-slot="{ Component }">
           <Transition name="page" mode="out-in">
             <component :is="Component" :key="route.path" />
@@ -29,5 +32,6 @@ const route = useRoute()
     </main>
     <SiteFooter />
     <BackToTop />
+    <CornerCat />
   </div>
 </template>

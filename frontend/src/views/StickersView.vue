@@ -3,6 +3,7 @@ import { publicApi } from '@/api/public'
 import type { Sticker } from '@/api/types'
 import { useAsync } from '@/composables/useAsync'
 import PageHeading from '@/components/PageHeading.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const { data: stickers, loading, error } = useAsync(() => publicApi.stickers())
@@ -22,6 +23,7 @@ function download(s: Sticker) {
     />
 
     <EmptyDoodle v-if="error" message="贴纸被本喵玩丢了。" variant="box" />
+    <LoadingCat v-else-if="loading && !stickers" text="正在找贴纸…" />
     <EmptyDoodle v-else-if="!loading && !stickers?.length" message="还没有贴纸。去后台上传第一张吧。" variant="sit" />
 
     <div v-else-if="stickers" class="paper-grid paper relative -rotate-[0.4deg] rounded-md p-5 shadow-[var(--shadow-card)] sm:p-8">

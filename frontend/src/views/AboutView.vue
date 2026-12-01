@@ -6,6 +6,7 @@ import PageHeading from '@/components/PageHeading.vue'
 import StickyNote from '@/components/deco/StickyNote.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import DoodleCat from '@/components/deco/DoodleCat.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const { data: profile, loading } = useAsync(() => publicApi.profile())
@@ -17,7 +18,7 @@ const tones = ['rose', 'sage', 'sun', 'kraft'] as const
   <div>
     <PageHeading title="关于本喵" latin="About Me" />
 
-    <div v-if="loading && !profile" class="shimmer h-96 rounded" />
+    <LoadingCat v-if="loading && !profile" />
     <EmptyDoodle v-else-if="!profile?.name" message="主人还没填资料，本喵暂时是个神秘猫。" variant="sit" />
     <div v-else-if="profile" class="grid gap-10 md:grid-cols-[minmax(260px,330px)_1fr] md:gap-12">
       <!-- 身份证 -->
@@ -64,7 +65,7 @@ const tones = ['rose', 'sage', 'sun', 'kraft'] as const
         <div class="relative">
           <WashiTape tone="rose" class="absolute -top-3 right-10 z-[2]" :width="90" :rotate="8" />
           <StickyNote tone="card" :rotate="0.6" lined class="!p-6 sm:!p-7">
-            <h2 class="hand mb-2 text-[28px]">自我介绍</h2>
+            <h2 class="cute mb-2 text-[24px] tracking-wide">自我介绍</h2>
             <p class="cute text-[17px] leading-[1.9rem]">
               {{ profile.bio || '主人还没写自我介绍。总之是一只好猫。' }}
             </p>
@@ -73,7 +74,7 @@ const tones = ['rose', 'sage', 'sun', 'kraft'] as const
 
         <div class="mt-8 grid gap-6 sm:grid-cols-2">
           <StickyNote :tone="tones[0]" :rotate="-2" class="!text-[#3B2A26]">
-            <h3 class="hand mb-2 flex items-center gap-2 text-[24px]">
+            <h3 class="cute mb-2 flex items-center gap-2 text-[21px] tracking-wide">
               <span class="text-[20px]">♥</span> 喜欢
             </h3>
             <ul class="cute space-y-1 text-[16px] leading-relaxed">
@@ -82,7 +83,7 @@ const tones = ['rose', 'sage', 'sun', 'kraft'] as const
             </ul>
           </StickyNote>
           <StickyNote :tone="tones[1]" :rotate="1.8" class="!text-[#23301F]">
-            <h3 class="hand mb-2 flex items-center gap-2 text-[24px]">
+            <h3 class="cute mb-2 flex items-center gap-2 text-[21px] tracking-wide">
               <span class="text-[20px]">!</span> 害怕
             </h3>
             <ul class="cute space-y-1 text-[16px] leading-relaxed">

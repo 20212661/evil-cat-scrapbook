@@ -8,6 +8,7 @@ import DiaryCard from '@/components/diary/DiaryCard.vue'
 import StickyNote from '@/components/deco/StickyNote.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import Scribble from '@/components/deco/Scribble.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const { data: home, loading, error } = useAsync(() => publicApi.home())
@@ -33,10 +34,7 @@ onMounted(() => { if (home.value) dropIn() })
 
 <template>
   <div class="min-h-[600px]">
-    <div v-if="loading && !home" class="space-y-8">
-      <div class="shimmer mx-auto h-12 w-64 rounded" />
-      <div class="shimmer mx-auto h-72 max-w-xl rounded" />
-    </div>
+    <LoadingCat v-if="loading && !home" text="本喵正在翻开手账…" />
     <EmptyDoodle v-else-if="error" message="纸页被风吹乱了，刷新一下试试？" variant="box" />
 
     <template v-else-if="home">
@@ -83,7 +81,7 @@ onMounted(() => { if (home.value) dropIn() })
           <Scribble variant="arrow" class="absolute -top-14 left-0 hidden w-24 rotate-[35deg] text-ink-soft md:block lg:-top-10" />
           <Scribble variant="heart" class="absolute -top-9 left-6 hidden w-10 animate-bob md:block lg:-top-5" />
           <StickyNote :rotate="1.5" class="mx-auto max-w-md !p-7 sm:!p-9">
-            <h2 class="hand mb-4 text-[32px] leading-none">关于本喵</h2>
+            <h2 class="cute mb-4 text-[27px] leading-none tracking-wide">关于本喵</h2>
             <dl class="cute grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[17px] leading-relaxed">
               <dt class="whitespace-nowrap text-ink-soft">名字：</dt><dd>{{ home.profile.name || '还没起名字' }}</dd>
               <dt class="whitespace-nowrap text-ink-soft">职业：</dt><dd>{{ home.profile.profession || '待业猫咪' }}</dd>

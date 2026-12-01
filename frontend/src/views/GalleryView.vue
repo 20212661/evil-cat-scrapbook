@@ -6,6 +6,7 @@ import { useAsync } from '@/composables/useAsync'
 import PageHeading from '@/components/PageHeading.vue'
 import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import PhotoLightbox from '@/components/photo/PhotoLightbox.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const { data: photos, loading, error } = useAsync(() => publicApi.photos())
@@ -62,6 +63,7 @@ const ratio = (p: Photo) => (p.width && p.height ? `${p.width} / ${p.height}` : 
     </div>
 
     <EmptyDoodle v-if="error" message="胶水没粘住，照片全掉了。刷新试试？" variant="box" />
+    <LoadingCat v-else-if="loading && !photos" text="正在把照片贴上墙…" />
     <EmptyDoodle v-else-if="!loading && !shown.length" message="墙上还没贴照片，等主人洗出来。" variant="sleep" />
 
     <div v-else class="columns-2 gap-7 md:columns-3 lg:columns-4 [&>*]:mb-9 [&>*]:break-inside-avoid">

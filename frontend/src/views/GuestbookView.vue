@@ -7,6 +7,7 @@ import { useAsync } from '@/composables/useAsync'
 import PageHeading from '@/components/PageHeading.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import LetterCard from '@/components/guestbook/LetterCard.vue'
+import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const PAGE_SIZE = 8
@@ -190,8 +191,9 @@ async function submit() {
 
       <!-- 右：信墙 -->
       <div>
-        <h2 class="hand mb-5 text-[30px] text-ink">贴出来的信 <span class="cute text-[14px] text-ink-faint">{{ total }} 封</span></h2>
+        <h2 class="cute mb-5 text-[26px] tracking-wide text-ink">贴出来的信 <span class="cute text-[14px] text-ink-faint">{{ total }} 封</span></h2>
         <EmptyDoodle v-if="error" message="信箱卡住了，刷新一下试试？" variant="box" />
+        <LoadingCat v-else-if="loading && !messages.length" text="正在拆信…" />
         <EmptyDoodle v-else-if="!loading && !messages.length" message="信箱还是空的，来做第一个给本喵写信的人吧。" variant="sit" />
         <div v-else class="space-y-7">
           <LetterCard v-for="m in messages" :key="m.id" :message="m" :avatar-url="profile?.avatarUrl" />
