@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ThemeToggle from './ThemeToggle.vue'
 import PawIcon from '@/components/deco/PawIcon.vue'
@@ -14,6 +15,21 @@ const nav = [
   { to: '/stickers', label: '表情包', tone: 'sage' },
   { to: '/guestbook', label: '信箱', tone: 'kraft' },
 ]
+
+// 窄屏时标签可以横向滑动；切换页面后把当前标签滑到可见处
+const navEl = ref<HTMLElement>()
+// 右边还有没露出来的标签时，才在右缘加一道渐隐提示
+const moreRight = ref(false)
+function updateFade() {
+  const el = navEl.value
+  moreRight.value = !!el && el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+}
+watch(() => route.path, async () => {
+  await nextTick()
+  const el = navEl.value?.querySelector<HTMLElement>('.is-active')
+  el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+  updateFade()
+}, { immediate: true })
 
 function isActive(to: string) {
   if (to === '/') return route.path === '/'
@@ -39,7 +55,7 @@ function isActive(to: string) {
     </div>
 
     <!-- 笔记本索引标签：下半截压在纸后面 -->
-    <nav class="relative z-0 -mb-5 mt-3 flex gap-1.5 overflow-x-auto px-2 pt-2 sm:mt-4 sm:gap-2.5 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="主导航">
+    <nav ref="navEl" class="relative z-0 -mb-5 mt-3 flex gap-1.5 overflow-x-auto px-2 pt-2 sm:mt-4 sm:gap-2.5 sm:px-6 sm:[mask-image:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="{ '[mask-image:linear-gradient(to_right,#000_86%,transparent)]': moreRight }" aria-label="主导航" @scroll.passive="updateFade">
       <RouterLink
         v-for="(item, i) in nav"
         :key="item.to"

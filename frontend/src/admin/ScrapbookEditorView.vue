@@ -650,12 +650,24 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
       <!-- 右：属性 -->
       <aside class="flex w-60 shrink-0 flex-col border-l border-[var(--color-line)]">
         <p class="cute border-b border-[var(--color-line)] px-4 py-2 text-[12px] text-ink-faint">属性</p>
-        <div v-if="!active" class="cute p-4 text-[13px] leading-relaxed text-ink-faint">
-          先在页面上点选一个东西。<br><br>
-          拖动 = 移动<br>
-          拖四角 = 缩放<br>
-          拖上方小箭头 = 旋转<br><br>
-          快捷键：Delete 删除 · Ctrl+Z 撤销 · Ctrl+Shift+Z 重做 · Ctrl+D 复制
+        <div v-if="!active" class="cute flex-1 overflow-y-auto p-4 text-[13px] leading-relaxed text-ink-soft">
+          <div class="flex flex-col items-center pb-4 pt-2 text-center">
+            <img src="/stickers/wave.svg" alt="" class="w-20 -rotate-6 opacity-90">
+            <p class="hand mt-2 text-[19px] leading-tight text-ink">点选页面上的东西</p>
+            <p class="mt-1 text-[12px] text-ink-faint">选中后这里会出现它的属性</p>
+          </div>
+          <ul class="space-y-2 rounded-md bg-[var(--color-paper)] p-3">
+            <li class="flex justify-between gap-2"><span>移动</span><span class="text-ink-faint">拖动</span></li>
+            <li class="flex justify-between gap-2"><span>缩放</span><span class="text-ink-faint">拖四角</span></li>
+            <li class="flex justify-between gap-2"><span>旋转</span><span class="text-ink-faint">拖上方小箭头</span></li>
+          </ul>
+          <p class="mb-2 mt-4 text-[12px] text-ink-faint">快捷键</p>
+          <ul class="space-y-2">
+            <li class="flex items-center justify-between gap-2"><span>删除</span><kbd class="key">Delete</kbd></li>
+            <li class="flex items-center justify-between gap-2"><span>撤销</span><span><kbd class="key">Ctrl</kbd> <kbd class="key">Z</kbd></span></li>
+            <li class="flex items-center justify-between gap-2"><span>重做</span><span><kbd class="key">Ctrl</kbd> <kbd class="key">Shift</kbd> <kbd class="key">Z</kbd></span></li>
+            <li class="flex items-center justify-between gap-2"><span>复制</span><span><kbd class="key">Ctrl</kbd> <kbd class="key">D</kbd></span></li>
+          </ul>
         </div>
         <div v-else class="space-y-4 overflow-y-auto p-4">
           <p class="hand text-[18px] leading-tight text-ink">{{ kindLabel }}</p>

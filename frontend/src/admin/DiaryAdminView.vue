@@ -75,6 +75,7 @@ function onStatusChange(v: boolean | '') {
   status.value = v === '' ? null : v
   page.value = 1
 }
+import PawIcon from '@/components/deco/PawIcon.vue'
 </script>
 
 <template>
@@ -94,7 +95,7 @@ function onStatusChange(v: boolean | '') {
       </div>
     </div>
 
-    <el-table v-loading="loading" :data="rows" class="rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]" empty-text="还没有日记，写一篇吧">
+    <el-table v-loading="loading" :data="rows" class="admin-table rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]" empty-text="还没有日记，写一篇吧">
       <el-table-column label="封面" width="96">
         <template #default="{ row }">
           <div class="flex h-14 w-20 items-center justify-center overflow-hidden rounded-[3px] border-2 border-white bg-[var(--color-paper-deep)] shadow">
@@ -104,7 +105,12 @@ function onStatusChange(v: boolean | '') {
         </template>
       </el-table-column>
       <el-table-column prop="diaryDate" label="日期" width="118" />
-      <el-table-column prop="title" label="标题" min-width="200" show-overflow-tooltip />
+      <el-table-column label="标题" min-width="220" show-overflow-tooltip>
+        <template #default="{ row }">
+          <RouterLink :to="`/admin/diary/${row.id}/edit`" class="row-title hover:text-rose-deep">{{ row.title }}</RouterLink>
+          <span v-if="!row.published" class="cute ml-2 rounded-full bg-[var(--color-sun)] px-2 py-0.5 align-middle text-[11px] text-[#51423B]">草稿</span>
+        </template>
+      </el-table-column>
       <el-table-column label="心情 / 天气" width="110">
         <template #default="{ row }"><span class="text-[18px]">{{ row.mood }} {{ row.weather }}</span></template>
       </el-table-column>
@@ -113,21 +119,25 @@ function onStatusChange(v: boolean | '') {
           <el-tag :type="row.layoutJson ? 'success' : 'info'" size="small" effect="plain">{{ row.layoutJson ? '手账页' : '普通' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="likes" label="猫爪" width="72" />
+      <el-table-column label="猫爪" width="80">
+        <template #default="{ row }"><span class="cute inline-flex items-center gap-1 text-ink-soft"><PawIcon class="h-3.5 w-3.5" />{{ row.likes }}</span></template>
+      </el-table-column>
       <el-table-column label="发表" width="78">
         <template #default="{ row }">
           <el-switch :model-value="row.published" @change="(v: string | number | boolean) => { row.published = !!v; togglePublish(row as DiaryEntry) }" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="250" fixed="right">
+      <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
-          <RouterLink :to="`/admin/diary/${row.id}/edit`" custom v-slot="{ navigate }">
-            <el-button size="small" @click="navigate">编辑</el-button>
-          </RouterLink>
-          <RouterLink :to="`/admin/diary/${row.id}/scrapbook`" custom v-slot="{ navigate }">
-            <el-button size="small" type="primary" plain @click="navigate">手账</el-button>
-          </RouterLink>
-          <el-button size="small" type="danger" plain @click="remove(row as DiaryEntry)">删除</el-button>
+          <div class="flex items-center gap-1">
+            <RouterLink :to="`/admin/diary/${row.id}/scrapbook`" custom v-slot="{ navigate }">
+              <el-button size="small" type="primary" round @click="navigate">✎ 手账</el-button>
+            </RouterLink>
+            <RouterLink :to="`/admin/diary/${row.id}/edit`" custom v-slot="{ navigate }">
+              <el-button size="small" link class="!ml-2" @click="navigate">编辑</el-button>
+            </RouterLink>
+            <el-button size="small" type="danger" link @click="remove(row as DiaryEntry)">删除</el-button>
+          </div>
         </template>
       </el-table-column>
     </el-table>

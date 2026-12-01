@@ -379,6 +379,10 @@ html:root {
     white-space: nowrap;
     user-select: none;
   }
+  @media (max-width: 639px) {
+    .tab { font-size: 16px; padding: 9px 13px 18px; }
+    .tab.router-link-active, .tab.is-active { padding-bottom: 22px; }
+  }
   .tab:hover { transform: rotate(0deg) translateY(-4px); filter: brightness(1.04); }
   .tab.router-link-active, .tab.is-active {
     transform: rotate(0deg);
@@ -497,6 +501,35 @@ html:root {
   background: var(--color-rose);
   opacity: 0.85;
   transform: rotate(-6deg);
+}
+
+/* 后台表格：手账色表头、柔和的行悬停 */
+.admin-table.el-table {
+  --el-table-header-bg-color: var(--color-paper-deep);
+  --el-table-header-text-color: var(--color-ink-soft);
+  --el-table-row-hover-bg-color: #FBF3E6;
+  --el-table-border-color: #EFE6D6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.admin-table th.el-table__cell { font-family: var(--font-cute); font-weight: normal; font-size: 14px; }
+.admin-table .el-table__cell { padding: 10px 0; }
+.admin-table .row-title { font-family: var(--font-hand); font-size: 19px; line-height: 1.2; color: var(--color-ink); }
+
+/* 手账编辑器里的按键提示 */
+kbd.key {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border: 1px solid var(--color-line);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: var(--color-card);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  text-align: center;
 }
 
 /* Element Plus 的弹层挂在 body 下，需要跟随手账配色 */
