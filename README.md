@@ -66,7 +66,7 @@ npm run dev
 
 打开 <http://localhost:5173>。后台入口在页脚"主人入口"或直接访问 <http://localhost:5173/admin>。
 
-- **默认后台密码：`meow1234`**。修改方式：算出新密码的 SHA-256，替换 `application.yml` 里的 `app.admin.password-hash`，
+- **默认后台密码：`123456789`**。修改方式：算出新密码的 SHA-256，替换 `application.yml` 里的 `app.admin.password-hash`，
   或启动时加环境变量 `ADMIN_PASSWORD_HASH`。Linux/Mac：`printf '新密码' | sha256sum`。
 - 看表里的数据：<http://localhost:8080/h2-console>，JDBC URL 填 `jdbc:h2:file:./data/evilcat;MODE=MySQL;DATABASE_TO_LOWER=TRUE`，用户名 `sa`，密码空。
 - 重置全部数据：停掉后端，删除 `backend/data/` 目录，再启动即可重新灌入示例数据。

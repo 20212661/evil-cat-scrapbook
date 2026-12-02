@@ -33,8 +33,8 @@ app:
     max-size: 104857600
     allowed-extensions: jpg,jpeg,png,webp,gif,svg,mp4,webm,mov
   admin:
-    # 默认密码 meow1234 的 SHA-256。改密码：用新密码的 SHA-256 替换这一串，或用环境变量 ADMIN_PASSWORD_HASH 覆盖
-    password-hash: ${ADMIN_PASSWORD_HASH:3ce4b9fac519a3509becbd158709af8651738a4901222d777d5566bd3dccc306}
+    # 默认密码 123456789 的 SHA-256。改密码：用新密码的 SHA-256 替换这一串，或用环境变量 ADMIN_PASSWORD_HASH 覆盖
+    password-hash: ${ADMIN_PASSWORD_HASH:15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225}
     token-ttl-hours: 72
   seed:
     # 数据表为空时自动写入一组占位示例数据
