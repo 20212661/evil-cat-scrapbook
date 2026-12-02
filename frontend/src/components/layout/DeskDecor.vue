@@ -35,7 +35,7 @@
     </div>
 
     <!-- 散落的贴纸 -->
-    <img src="/stickers/fish.svg" alt="" class="absolute bottom-[18%] right-[4%] w-24 rotate-[-14deg] opacity-80 drop-shadow-[1px_3px_2px_rgba(60,45,30,0.25)]">
-    <img src="/stickers/star.svg" alt="" class="absolute left-[6%] top-[62%] w-14 rotate-12 opacity-70">
+    <img src="/stickers/fish.png" alt="" class="absolute bottom-[18%] right-[4%] w-24 rotate-[-14deg] opacity-80 drop-shadow-[1px_3px_2px_rgba(60,45,30,0.25)]">
+    <img src="/stickers/shine.png" alt="" class="absolute left-[6%] top-[62%] w-20 rotate-12 opacity-80">
   </div>
 </template>

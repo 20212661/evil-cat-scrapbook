@@ -37,7 +37,7 @@ void props
             decoding="async"
           >
           <div v-else class="flex h-full w-full items-center justify-center bg-[var(--color-kraft)]">
-            <img src="/stickers/meow.svg" alt="" class="h-3/4 opacity-80">
+            <img src="/stickers/huh.png" alt="" class="h-3/4 opacity-80">
           </div>
           <!-- 播放键 -->
           <span class="absolute inset-0 flex items-center justify-center bg-[rgba(46,38,34,0.12)] transition-colors group-hover/play:bg-[rgba(46,38,34,0.28)]">

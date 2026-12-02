@@ -183,7 +183,7 @@ async function move(v: CatVideo, dir: -1 | 1) {
     </div>
 
     <div v-if="!loading && !videos.length" class="flex flex-col items-center rounded-md bg-[var(--color-card)] p-10 text-center shadow-[var(--shadow-card)]">
-      <img src="/stickers/zoomies.svg" alt="" class="w-28 opacity-90">
+      <img src="/stickers/laptop.png" alt="" class="w-28 opacity-90">
       <p class="hand mt-2 text-[22px] text-ink">影院还没排片</p>
       <p class="cute mt-1 text-[13px] text-ink-faint">点右上角「添加视频」，上传一段本喵的录像，或者贴一条 B 站链接。</p>
     </div>
@@ -192,7 +192,7 @@ async function move(v: CatVideo, dir: -1 | 1) {
       <div v-for="v in videos" :key="v.id" class="admin-card group relative rounded-md bg-[var(--color-card)] p-2.5 pb-2 shadow-[var(--shadow-card)]" :class="{ 'opacity-60': !v.published }">
         <div class="relative aspect-video overflow-hidden rounded-[3px] bg-[#2E2622]">
           <img v-if="v.coverUrl" :src="v.coverUrl" :alt="v.title" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-          <div v-else class="flex h-full items-center justify-center bg-[var(--color-kraft)]"><img src="/stickers/meow.svg" alt="" class="h-2/3 opacity-70"></div>
+          <div v-else class="flex h-full items-center justify-center bg-[var(--color-kraft)]"><img src="/stickers/huh.png" alt="" class="h-2/3 opacity-70"></div>
           <span v-if="v.sourceType === 'bilibili'" class="cute absolute left-2 top-2 rounded-full bg-[#FB7299] px-2 py-0.5 text-[11px] text-white">B站</span>
           <span v-if="!v.published" class="cute absolute right-2 top-2 rounded-full bg-[var(--color-sun)] px-2 py-0.5 text-[11px] text-[#51423B]">未发表</span>
           <span v-if="v.durationSec" class="cute absolute bottom-2 right-2 rounded-full bg-[rgba(46,38,34,0.75)] px-2 py-0.5 text-[11px] tabular-nums text-white">{{ formatDuration(v.durationSec) }}</span>
@@ -241,7 +241,7 @@ async function move(v: CatVideo, dir: -1 | 1) {
                   <span class="cute text-[13px] text-ink-soft">换一段视频</span>
                 </template>
                 <template v-else>
-                  <img src="/stickers/box.svg" alt="" class="w-16 opacity-80">
+                  <img src="/stickers/box.png" alt="" class="w-16 opacity-80">
                   <span class="cute mt-1 text-[14px] text-ink">点这里选视频</span>
                   <span class="cute mt-0.5 text-[12px] text-ink-faint">mp4 / webm / mov，最多 {{ MAX_VIDEO_MB }}MB<br>会自动截一帧当封面</span>
                 </template>

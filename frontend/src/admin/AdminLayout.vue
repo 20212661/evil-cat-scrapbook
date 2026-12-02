@@ -62,7 +62,7 @@ async function logout() {
             <span v-if="m.path === '/admin/guestbook' && pending > 0" class="ml-1 rounded-full bg-[#C96F6F] px-1.5 text-[11px] leading-4 text-white">{{ pending }}</span>
           </el-menu-item>
         </el-menu>
-        <img src="/stickers/sleep.svg" alt="" class="mx-auto mb-2 w-24 -rotate-6 opacity-80" aria-hidden="true">
+        <img src="/stickers/sleep.png" alt="" class="mx-auto mb-2 w-24 -rotate-6 opacity-80" aria-hidden="true">
         <div class="space-y-2 border-t border-[var(--color-line)] p-4">
           <RouterLink to="/" class="cute block rounded-md border-2 border-dashed border-[var(--color-line)] px-3 py-2 text-center text-[14px] text-ink-soft hover:border-ink-soft hover:text-ink">查看前台</RouterLink>
           <button type="button" class="cute block w-full rounded-md px-3 py-2 text-center text-[14px] text-rose-deep hover:bg-[var(--color-paper-deep)]" :disabled="loggingOut" @click="logout">退出登录</button>

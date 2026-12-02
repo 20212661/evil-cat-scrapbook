@@ -70,7 +70,7 @@ const cards = computed(() => [
           </li>
         </ul>
         <div v-else class="flex flex-col items-center justify-center py-10 text-center">
-          <img src="/stickers/thumbs-up.svg" alt="" class="w-28 -rotate-6 opacity-90">
+          <img src="/stickers/thumbs-up.png" alt="" class="w-28 -rotate-6 opacity-90">
           <p class="hand mt-3 text-[22px] text-ink">信箱空空，全部处理完啦</p>
           <p class="cute mt-1 text-[13px] text-ink-faint">有新来信时，这里会第一时间贴出来。</p>
         </div>

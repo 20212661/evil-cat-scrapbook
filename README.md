@@ -38,12 +38,12 @@
 │       ├── application-prod.yml   生产：MySQL
 │       └── schema.sql        建表脚本（MySQL 与 H2 通用，可重复执行）
 ├── frontend/                 Vue 3 前端（前台 + 后台在同一个应用，路由懒加载）
-│   ├── public/stickers/      专属涂鸦贴纸 SVG
+│   ├── public/stickers/      表情包贴纸（透明底 PNG）和一个猫爪印章 SVG
 │   └── src/
 │       ├── components/       拍立得、胶带、便签、猫爪印、探出头、手账渲染器…
 │       ├── views/            前台 8 个页面
 │       └── admin/            后台页面 + ScrapbookEditorView.vue（手账编辑器）
-├── scripts/gen-art.mjs       生成占位插画和涂鸦贴纸（node scripts/gen-art.mjs）
+├── scripts/gen-art.mjs       生成占位插画和猫爪印章贴纸（node scripts/gen-art.mjs）
 ├── frontend/nginx.conf       前端静态站点 + API 反向代理（Docker 用）
 └── docker-compose.yml        mysql + backend + frontend
 ```

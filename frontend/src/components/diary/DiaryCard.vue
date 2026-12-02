@@ -11,7 +11,7 @@ const tones = ['rose', 'sage', 'kraft', 'sun'] as const
 const tilts = [-3, 2.5, -2, 3.5, -2.5]
 
 function cover(e: DiaryEntry) {
-  return e.previewUrl || e.mediaUrl || '/stickers/box.svg'
+  return e.previewUrl || e.mediaUrl || '/stickers/box.png'
 }
 void props
 </script>

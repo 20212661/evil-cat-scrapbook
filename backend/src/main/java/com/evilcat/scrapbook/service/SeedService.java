@@ -90,7 +90,7 @@ public class SeedService implements ApplicationRunner {
     }
 
     private static String stk(String name) {
-        return "/stickers/" + name + ".svg";
+        return "/stickers/" + name + ".png";
     }
 
     private void seedProfile() {
@@ -232,22 +232,20 @@ public class SeedService implements ApplicationRunner {
         stickerService.save(s);
     }
 
+    /** 表情包的 12 张贴纸在 frontend/public/stickers/ 里（透明底 PNG），这里只负责登记 */
     private void seedStickers() {
-        sticker("本喵觉得可以", "点赞", "thumbs-up");
-        sticker("哼！", "生气", "angry");
-        sticker("睡着了别吵", "睡觉", "sleep");
+        sticker("闪亮本喵", "开心", "shine");
         sticker("勉强爱你一下", "开心", "heart");
-        sticker("不是故意的", "捣蛋", "knock-cup");
-        sticker("箱子是我的", "捣蛋", "box");
-        sticker("小鱼干！", "吃货", "fish");
-        sticker("喵~", "打招呼", "wave");
-        sticker("生日快乐", "庆祝", "birthday");
-        sticker("猫爪盖章", "点赞", "paw");
-        sticker("喵？", "日常", "meow");
-        sticker("跑酷时间", "捣蛋", "zoomies");
+        sticker("本喵是皇上", "得意", "king");
+        sticker("喵？", "日常", "huh");
+        sticker("睡着了别吵", "睡觉", "sleep");
+        sticker("本喵觉得可以", "点赞", "thumbs-up");
+        sticker("本喵在忙", "打工", "laptop");
+        sticker("今天也很帅", "开心", "bowtie");
+        sticker("变成小鱼干", "吃货", "fish");
+        sticker("干饭喵", "吃货", "bread");
         sticker("委屈巴巴", "难过", "sad");
-        sticker("略略略", "得意", "smug");
-        sticker("闪亮本喵", "开心", "star");
+        sticker("箱子是我的", "捣蛋", "box");
     }
 
     private void seedGuestbook() {
@@ -291,7 +289,7 @@ public class SeedService implements ApplicationRunner {
                 {"type":"textbox","text":"今天睡了很久很久","left":84,"top":522,"width":560,"fontSize":46,"fontFamily":"%HAND%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.2},
                 {"type":"textbox","text":"睡觉才是猫生头等大事。","left":86,"top":600,"width":540,"fontSize":28,"fontFamily":"%BODY%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.6},
                 {"type":"textbox","text":"早上在床尾睡，中午挪到沙发，下午跟着太阳挪到了飘窗。主人叫我，我假装听不见。\\n当一只猫，专注是很重要的。","left":86,"top":656,"width":520,"fontSize":22,"fontFamily":"%BODY%","fill":"#6B615A","splitByGrapheme":true,"lineHeight":1.7},
-                {"type":"image","src":"/stickers/sleep.svg","left":522,"top":752,"width":240,"height":240,"scaleX":0.7,"scaleY":0.7,"angle":8},
+                {"type":"image","src":"/stickers/sleep.png","left":522,"top":752,"width":386,"height":329,"scaleX":0.4352,"scaleY":0.4352,"angle":8},
                 {"type":"rect","left":74,"top":846,"width":210,"height":56,"fill":"transparent","stroke":"#DBA3A0","strokeWidth":3,"angle":-6,"rx":8},
                 {"type":"textbox","text":"12.01 · 星期二","left":92,"top":858,"width":190,"fontSize":28,"fontFamily":"%HAND%","fill":"#DBA3A0","angle":-6}
               ]
@@ -307,7 +305,7 @@ public class SeedService implements ApplicationRunner {
                 {"type":"rect","left":84,"top":330,"width":552,"height":414,"fill":"#FFFDF8","angle":2,"rx":2,"shadow":"rgba(81,66,59,0.28) 6px 10px 16px"},
                 {"type":"image","src":"/uploads/seed/box.svg","left":108,"top":354,"width":800,"height":600,"scaleX":0.63,"scaleY":0.63,"angle":2},
                 {"type":"rect","left":300,"top":312,"width":130,"height":34,"fill":"rgba(168,181,154,0.8)","angle":4},
-                {"type":"image","src":"/stickers/box.svg","left":66,"top":772,"width":240,"height":240,"scaleX":0.75,"scaleY":0.75,"angle":-8},
+                {"type":"image","src":"/stickers/box.png","left":66,"top":772,"width":405,"height":312,"scaleX":0.4444,"scaleY":0.4444,"angle":-8},
                 {"type":"textbox","text":"这个纸箱现在归我了。","left":268,"top":800,"width":400,"fontSize":30,"fontFamily":"%HAND%","fill":"#51423B","splitByGrapheme":true,"lineHeight":1.3},
                 {"type":"rect","left":494,"top":862,"width":170,"height":54,"fill":"transparent","stroke":"#DBA3A0","strokeWidth":3,"angle":-5,"rx":8},
                 {"type":"textbox","text":"11.30 · 星期一","left":508,"top":873,"width":160,"fontSize":26,"fontFamily":"%HAND%","fill":"#DBA3A0","angle":-5}

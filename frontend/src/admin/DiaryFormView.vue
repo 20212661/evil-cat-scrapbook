@@ -47,7 +47,7 @@ onMounted(async () => {
   }
 })
 
-const cover = computed(() => form.previewUrl || form.mediaUrl || '/stickers/box.svg')
+const cover = computed(() => form.previewUrl || form.mediaUrl || '/stickers/box.png')
 
 function validate(): string | null {
   if (!form.title.trim()) return '标题还没写'

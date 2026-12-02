@@ -106,7 +106,7 @@ async function drawRandom() {
               decoding="async"
             >
             <div v-else class="flex aspect-[4/3] w-full items-center justify-center bg-[var(--color-paper-deep)]">
-              <img src="/stickers/star.svg" alt="" class="w-24 opacity-60">
+              <img src="/stickers/shine.png" alt="" class="w-24 opacity-60">
             </div>
             <div class="px-1 pt-3">
               <div class="flex flex-wrap items-center justify-between gap-2">

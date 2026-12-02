@@ -20,7 +20,7 @@ watch(() => route.params.id, () => reload())
 
 function coverOf(e: { previewUrl: string | null; mediaUrl: string | null } | null | undefined) {
   if (!e) return ''
-  return e.previewUrl || e.mediaUrl || '/stickers/box.svg'
+  return e.previewUrl || e.mediaUrl || '/stickers/box.png'
 }
 
 const entry = computed(() => detail.value?.entry ?? null)

@@ -101,7 +101,7 @@ onMounted(() => { if (home.value) dropIn() })
       <section class="mt-20">
         <!-- 标题不换行；窄屏放不下时让链接掉到下一行靠右，而不是挤出纸外 -->
         <div class="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <h2 class="section-title"><img src="/stickers/sleep.svg" alt="">最近的小日子</h2>
+          <h2 class="section-title"><img src="/stickers/sleep.png" alt="">最近的小日子</h2>
           <RouterLink to="/diary" class="cute link-hand ml-auto shrink-0 text-[15px]">翻看全部日记 →</RouterLink>
         </div>
         <EmptyDoodle v-if="!home.recentDiaries.length" message="日记本还是空白的，等主人写第一篇。" />
@@ -115,7 +115,7 @@ onMounted(() => { if (home.value) dropIn() })
       <!-- 最近的视频：点了直接跳去影院放映 -->
       <section v-if="home.videos?.length" class="mt-20">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <h2 class="section-title" style="--marker: var(--color-sage)"><img src="/stickers/zoomies.svg" alt="">最近的视频</h2>
+          <h2 class="section-title" style="--marker: var(--color-sage)"><img src="/stickers/laptop.png" alt="">最近的视频</h2>
           <RouterLink to="/videos" class="cute link-hand ml-auto shrink-0 text-[15px]">去猫咪影院 →</RouterLink>
         </div>
         <div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -128,7 +128,7 @@ onMounted(() => { if (home.value) dropIn() })
       <!-- 随手拍 -->
       <section v-if="home.photos.length" class="mt-20">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <h2 class="section-title" style="--marker: var(--color-rose)"><img src="/stickers/smug.svg" alt="">随手拍</h2>
+          <h2 class="section-title" style="--marker: var(--color-rose)"><img src="/stickers/bowtie.png" alt="">随手拍</h2>
           <RouterLink to="/gallery" class="cute link-hand ml-auto shrink-0 text-[15px]">去照片墙 →</RouterLink>
         </div>
         <div class="flex flex-wrap items-start justify-center gap-5 sm:gap-6">

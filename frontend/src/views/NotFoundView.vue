@@ -11,6 +11,6 @@ import DoodleCat from '@/components/deco/DoodleCat.vue'
     <p class="hand mt-2 text-2xl text-ink-soft">邪恶小猫咪把这一页叼去垫窝了。</p>
     <p class="latin mt-1 text-xl text-ink-faint">the little evil cat ran off with this page…</p>
     <RouterLink to="/" class="btn-hand mt-8">回首页找它算账</RouterLink>
-    <img src="/stickers/smug.svg" alt="" class="mt-8 w-24 rotate-12 drop-shadow-[1px_2px_0_rgba(81,66,59,0.15)]">
+    <img src="/stickers/king.png" alt="" class="mt-8 w-24 rotate-12 drop-shadow-[1px_2px_0_rgba(81,66,59,0.15)]">
   </div>
 </template>

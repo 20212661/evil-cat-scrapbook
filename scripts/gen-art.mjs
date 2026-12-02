@@ -1,6 +1,7 @@
 // 生成占位素材：
 //   backend/src/main/resources/seed/*.svg   —— 占位"照片"（狸花猫日常插画），后台上传真实照片后即被替换
-//   frontend/public/stickers/*.svg          —— 专属粗糙涂鸦贴纸（黑线手绘风），用于表情包页和全站装饰
+//   frontend/public/stickers/paw.svg          —— 猫爪印章贴纸（黑线手绘风），日记页和手账编辑器的装饰；
+//                                            表情包的猫咪贴纸是主人自己画的 PNG，不在这里生成
 // 运行：node scripts/gen-art.mjs
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -449,96 +450,15 @@ const scenes = {
 }
 
 // ===================================================================
-// 二、粗糙涂鸦贴纸（黑线手绘风）
+// 二、猫爪印章贴纸（黑线手绘风）
 // ===================================================================
+// 表情包里的 12 张猫咪贴纸是主人自己画的（frontend/public/stickers/*.png，透明底），不是这里生成的，
+// 首次启动时由 SeedService 登记。这里只画一个通用的猫爪印章，日记页结尾和手账编辑器拿它当装饰。
 const INK = '#51423B'
-const d = (p, w = 7) => `<path d="${p}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
 const sticker = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">${body}</svg>`
 
-function doodleHead({ eyes = 'dots', mouth = 'w' } = {}) {
-  const e = {
-    dots: `<circle cx="105" cy="108" r="6" fill="${INK}"/><circle cx="150" cy="108" r="6" fill="${INK}"/>`,
-    happy: d('M96,108 Q105,98 114,108', 6) + d('M141,108 Q150,98 159,108', 6),
-    angry: d('M98,104 L112,110', 6) + d('M157,104 L143,110', 6) + d('M94,92 L114,99', 6) + d('M161,92 L141,99', 6),
-    sleepy: d('M97,108 Q105,114 113,108', 6) + d('M142,108 Q150,114 158,108', 6),
-    wide: `<circle cx="105" cy="108" r="9" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="150" cy="108" r="9" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="105" cy="108" r="3" fill="${INK}"/><circle cx="150" cy="108" r="3" fill="${INK}"/>`,
-    smug: d('M96,106 L114,106', 6) + d('M141,106 L159,106', 6),
-    sad: d('M97,104 Q105,112 113,104', 6) + d('M142,104 Q150,112 158,104', 6),
-  }[eyes]
-  const m = {
-    w: d('M120,126 Q114,136 106,130 M120,126 Q126,136 134,130', 5),
-    open: `<path d="M108,128 Q120,152 132,128 Q120,134 108,128 Z" fill="${INK}"/>`,
-    frown: d('M110,138 Q120,128 130,138', 5),
-    smile: d('M106,128 Q120,142 134,128', 5),
-    flat: d('M110,132 L130,132', 5),
-  }[mouth]
-  return `<path d="M58,118 Q54,70 92,62 L84,28 L118,58 Q140,54 150,60 L182,26 L176,62 Q206,74 202,118 Q200,160 130,164 Q62,160 58,118 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-    ${e}<path d="M114,118 L126,118 L120,126 Z" fill="${INK}"/>${m}
-    ${d('M92,120 L62,114', 4)}${d('M92,128 L62,132', 4)}${d('M163,120 L193,114', 4)}${d('M163,128 L193,132', 4)}`
-}
-const doodleBody = `<path d="M80,164 Q70,232 120,234 Q170,232 160,164 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
-const zzz = `<text x="178" y="70" font-size="34" font-weight="700" fill="${INK}" font-family="${HAND}">z</text><text x="204" y="44" font-size="24" font-weight="700" fill="${INK}" font-family="${HAND}">z</text>`
-const heart = (x, y, s, fill = C.pink) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0,10 C-8,-4 -30,4 -26,18 C-23,28 0,44 0,44 C0,44 23,28 26,18 C30,4 8,-4 0,10 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`
-
 const stickers = {
-  'thumbs-up': sticker(`${doodleBody}${doodleHead({ eyes: 'happy' })}
-    ${d('M160,182 Q200,168 196,124')}<circle cx="196" cy="112" r="15" fill="#fff" stroke="${INK}" stroke-width="7"/>${d('M190,98 Q184,80 200,78')}
-    ${d('M70,176 L70,212', 7)}<ellipse cx="100" cy="234" rx="20" ry="8" fill="#fff" stroke="${INK}" stroke-width="6"/><ellipse cx="140" cy="234" rx="20" ry="8" fill="#fff" stroke="${INK}" stroke-width="6"/>`),
-
-  'angry': sticker(`${doodleBody}${doodleHead({ eyes: 'angry', mouth: 'frown' })}
-    ${d('M82,186 Q120,166 158,186')}${d('M82,200 Q120,180 158,200')}
-    <g transform="translate(204 56)" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M-6,-22 Q4,-11 -6,0"/><path d="M6,-22 Q-4,-11 6,0"/><path d="M-6,4 Q4,15 -6,26"/><path d="M6,4 Q-4,15 6,26"/></g>`),
-
-  'sleep': sticker(`<path d="M40,196 Q40,160 90,154 L196,158 Q226,164 222,196 Q218,220 130,222 Q50,222 40,196 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-    <g transform="translate(20 40) scale(0.8)">${doodleHead({ eyes: 'sleepy', mouth: 'flat' })}</g>${zzz}
-    ${d('M150,196 Q180,206 200,186', 6)}`),
-
-  'heart': sticker(`${doodleBody}${doodleHead({ eyes: 'happy', mouth: 'smile' })}${heart(190, 60, 1)}${heart(212, 110, 0.6)}${heart(30, 80, 0.7)}
-    ${d('M84,170 L60,130', 7)}<circle cx="58" cy="124" r="11" fill="#fff" stroke="${INK}" stroke-width="6"/>`),
-
-  'knock-cup': sticker(`${d('M28,204 L216,204', 7)}
-    <g transform="translate(0 46) scale(0.78)">${doodleBody}${doodleHead({ eyes: 'smug', mouth: 'smile' })}</g>
-    ${d('M124,190 L162,182', 7)}
-    <g transform="translate(184 176) rotate(28)"><path d="M-20,-24 L20,-24 L17,22 L-17,22 Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M20,-12 Q38,-12 34,2 Q32,12 17,10" fill="none" stroke="${INK}" stroke-width="6"/></g>
-    ${d('M150,140 L156,156', 5)}${d('M172,136 L176,150', 5)}`),
-
-  'box': sticker(`<g transform="translate(20 30) scale(0.86)">${doodleHead({ eyes: 'happy' })}</g>
-    <path d="M44,176 L196,176 L196,228 L44,228 Z" fill="${C.kraft}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-    ${d('M44,176 L16,148')}${d('M196,176 L224,148')}<line x1="44" y1="176" x2="196" y2="176" stroke="${INK}" stroke-width="7"/>
-    <rect x="108" y="176" width="26" height="52" fill="${C.pink}" opacity="0.7"/>`),
-
-  'fish': sticker(`${doodleBody}${doodleHead({ eyes: 'happy', mouth: 'open' })}
-    <path d="M90,196 Q140,170 196,196 Q140,222 90,196 Z" fill="#A8C8D8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M196,196 L224,176 L218,196 L224,216 Z" fill="#A8C8D8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
-    <circle cx="108" cy="192" r="4" fill="${INK}"/>${d('M130,184 Q140,196 130,208', 4)}
-    ${d('M82,180 L92,196', 7)}${d('M158,180 L148,196', 7)}`),
-
-  'wave': sticker(`${doodleBody}${doodleHead({ eyes: 'happy' })} ${d('M160,180 Q204,170 214,130', 7)}<circle cx="216" cy="120" r="13" fill="#fff" stroke="${INK}" stroke-width="7"/>
-    ${d('M206,88 L198,72', 5)}${d('M222,86 L226,70', 5)}${d('M236,98 L246,88', 5)}`),
-
-  'birthday': sticker(`${doodleBody}${doodleHead({ eyes: 'happy', mouth: 'open' })}
-    <path d="M96,62 L128,12 L160,62 Z" fill="${C.pink}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle cx="128" cy="10" r="7" fill="${C.sage}" stroke="${INK}" stroke-width="4"/>
-    ${d('M108,44 L146,52', 4)}${heart(40, 70, 0.6, C.sage)}${heart(196, 90, 0.5, C.kraft)}`),
-
   'paw': sticker(`${pawPrint(120, 124, 3.8, INK)}`),
-
-  'meow': sticker(`<path d="M34,38 Q34,16 56,16 L160,16 Q182,16 182,38 L182,84 Q182,106 160,106 L96,106 L70,134 L80,106 L56,106 Q34,106 34,84 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-    <text x="108" y="84" font-size="52" text-anchor="middle" font-weight="700" fill="${INK}" font-family="KaiTi, STKaiti, cursive">喵</text>
-    <g transform="translate(36 112) scale(0.78)">${doodleBody}${doodleHead({ eyes: 'dots', mouth: 'open' })}</g>`),
-
-  'zoomies': sticker(`<path d="M30,150 Q36,110 90,106 L176,112 Q222,120 218,154 Q214,184 130,186 Q40,186 30,150 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-    ${d('M70,182 L52,214', 7)}${d('M100,186 L92,218', 7)}${d('M160,186 L178,214', 7)}${d('M184,182 L206,210', 7)}
-    <g transform="translate(90 32) scale(0.72)">${doodleHead({ eyes: 'wide', mouth: 'open' })}</g>
-    ${d('M30,136 L4,136', 6)}${d('M34,158 L8,160', 6)}${d('M44,110 L22,96', 6)}${d('M96,82 L92,60', 6)}`),
-
-  'sad': sticker(`${doodleBody}${doodleHead({ eyes: 'sad', mouth: 'frown' })}
-    <path d="M102,118 q10,20 0,30 q-10,-10 0,-30 Z" fill="#8FB8D8" stroke="${INK}" stroke-width="4"/><path d="M150,118 q10,20 0,30 q-10,-10 0,-30 Z" fill="#8FB8D8" stroke="${INK}" stroke-width="4"/>`),
-
-  'smug': sticker(`${doodleBody}${doodleHead({ eyes: 'smug', mouth: 'smile' })}
-    ${d('M80,186 Q120,208 160,186', 7)}`),
-
-  'star': sticker(`<path d="M120,30 L138,94 L204,94 L150,132 L170,198 L120,158 L70,198 L90,132 L36,94 L102,94 Z" fill="#F6C87A" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
-    <circle cx="106" cy="112" r="4" fill="${INK}"/><circle cx="134" cy="112" r="4" fill="${INK}"/>${d('M108,126 Q120,136 132,126', 4)}`),
 }
 
 // ===================================================================

@@ -8,6 +8,12 @@ import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 
 const { data: stickers, loading, error } = useAsync(() => publicApi.stickers())
 
+/** 下载时的文件名跟着图片真实的后缀走（贴纸可能是 PNG，也可能是 SVG） */
+function downloadName(s: Sticker) {
+  const ext = s.imageUrl.split('.').pop()?.toLowerCase() || 'png'
+  return `${s.name}.${ext}`
+}
+
 function download(s: Sticker) {
   // 下载走浏览器的 <a download>，这里只记一次次数
   publicApi.downloadSticker(s.id!).catch(() => { /* ignore */ })
@@ -44,7 +50,7 @@ function download(s: Sticker) {
           <a
             class="btn-hand mt-3 !px-4 !py-1.5 !text-[13px]"
             :href="s.imageUrl"
-            :download="`${s.name}.svg`"
+            :download="downloadName(s)"
             @click="download(s)"
           >
             <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
