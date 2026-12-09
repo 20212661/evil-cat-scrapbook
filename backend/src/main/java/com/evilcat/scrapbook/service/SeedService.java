@@ -232,20 +232,11 @@ public class SeedService implements ApplicationRunner {
         stickerService.save(s);
     }
 
-    /** 表情包的 12 张贴纸在 frontend/public/stickers/ 里（透明底 PNG），这里只负责登记 */
+    /** 表情包的 12 张贴纸在 frontend/public/stickers/ 里（透明底 PNG），清单见 BuiltinStickers，这里只负责登记 */
     private void seedStickers() {
-        sticker("闪亮本喵", "开心", "shine");
-        sticker("勉强爱你一下", "开心", "heart");
-        sticker("本喵是皇上", "得意", "king");
-        sticker("喵？", "日常", "huh");
-        sticker("睡着了别吵", "睡觉", "sleep");
-        sticker("本喵觉得可以", "点赞", "thumbs-up");
-        sticker("本喵在忙", "打工", "laptop");
-        sticker("今天也很帅", "开心", "bowtie");
-        sticker("变成小鱼干", "吃货", "fish");
-        sticker("干饭喵", "吃货", "bread");
-        sticker("委屈巴巴", "难过", "sad");
-        sticker("箱子是我的", "捣蛋", "box");
+        for (BuiltinStickers.Item item : BuiltinStickers.ALL) {
+            sticker(item.name(), item.mood(), item.file());
+        }
     }
 
     private void seedGuestbook() {
