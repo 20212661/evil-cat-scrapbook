@@ -213,7 +213,7 @@ async function move(v: CatVideo, dir: -1 | 1) {
       </div>
     </div>
 
-    <el-dialog v-model="dialog" :title="editing.id ? '编辑视频' : '添加视频'" width="760px" destroy-on-close :close-on-click-modal="!uploading">
+    <el-dialog v-model="dialog" :title="editing.id ? '编辑视频' : '添加视频'" width="min(760px, 94vw)" destroy-on-close :close-on-click-modal="!uploading">
       <el-radio-group :model-value="editing.sourceType" class="mb-4" @update:model-value="(v) => setSource(v as VideoSource)">
         <el-radio-button value="upload">上传视频文件</el-radio-button>
         <el-radio-button value="bilibili">B 站链接</el-radio-button>

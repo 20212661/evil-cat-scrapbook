@@ -81,7 +81,7 @@ import PawIcon from '@/components/deco/PawIcon.vue'
 <template>
   <div>
     <div class="mb-4 flex flex-wrap items-center gap-3">
-      <el-input v-model="keyword" placeholder="搜标题或内容" clearable class="!w-60" @keyup.enter="search" @clear="search" />
+      <el-input v-model="keyword" placeholder="搜标题或内容" clearable class="!w-full sm:!w-60" @keyup.enter="search" @clear="search" />
       <el-select :model-value="status ?? ''" placeholder="状态" clearable class="!w-32" @change="onStatusChange">
         <el-option label="已发表" :value="true" />
         <el-option label="草稿" :value="false" />

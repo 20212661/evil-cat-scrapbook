@@ -133,7 +133,7 @@ const STYLE: Record<string, string> = { letter: '信纸', postcard: '明信片',
       <el-pagination v-model:current-page="page" :page-size="PAGE_SIZE" :total="total" layout="total, prev, pager, next" background />
     </div>
 
-    <el-dialog v-model="replyDialog" title="以本喵的名义回复" width="520px">
+    <el-dialog v-model="replyDialog" title="以本喵的名义回复" width="min(520px, 94vw)">
       <div v-if="replying" class="mb-3 rounded-md bg-[var(--color-paper-deep)] p-3">
         <p class="cute text-[14px] leading-relaxed text-ink-soft">{{ replying.content }}</p>
         <p class="hand mt-1 text-right text-[14px]">—— {{ replying.nickname }}</p>

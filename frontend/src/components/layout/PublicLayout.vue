@@ -13,7 +13,7 @@ const route = useRoute()
 </script>
 
 <template>
-  <div class="relative flex min-h-screen flex-col pb-14">
+  <div class="relative flex min-h-screen flex-col overflow-x-clip pb-14">
     <DeskDecor />
     <SiteHeader />
     <main class="relative z-[1] mx-auto w-full max-w-6xl flex-1 px-3 sm:px-6">

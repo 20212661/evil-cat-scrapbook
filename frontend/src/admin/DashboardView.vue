@@ -39,7 +39,7 @@ const cards = computed(() => [
     </div>
 
     <div class="grid gap-6 xl:grid-cols-2">
-      <section class="flex flex-col rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
+      <section class="flex min-w-0 flex-col rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="hand text-[24px] text-ink">最近的日记</h2>
           <RouterLink to="/admin/diary/new" class="btn-hand !px-3 !py-1.5 !text-[13px]">写日记</RouterLink>
@@ -58,7 +58,7 @@ const cards = computed(() => [
         <p v-else class="cute text-[14px] text-ink-faint">还没有日记。</p>
       </section>
 
-      <section class="flex flex-col rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
+      <section class="flex min-w-0 flex-col rounded-md bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)]">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="hand text-[24px] text-ink">待审的来信</h2>
           <RouterLink to="/admin/guestbook" class="cute text-[13px] text-ink-soft link-hand">去审核</RouterLink>

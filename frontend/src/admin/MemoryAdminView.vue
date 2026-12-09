@@ -106,7 +106,7 @@ async function remove(m: MemoryItem) {
       </el-table-column>
     </el-table>
 
-    <el-dialog v-model="dialog" :title="editing.id ? '编辑纪念' : '添加纪念'" width="640px" destroy-on-close>
+    <el-dialog v-model="dialog" :title="editing.id ? '编辑纪念' : '添加纪念'" width="min(640px, 94vw)" destroy-on-close>
       <div class="grid gap-4 sm:grid-cols-[220px_1fr]">
         <div>
           <span class="cute text-[13px] text-ink-soft">照片</span>

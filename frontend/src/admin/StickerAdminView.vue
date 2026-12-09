@@ -95,23 +95,23 @@ async function move(s: Sticker, dir: -1 | 1) {
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-5 2xl:grid-cols-6">
       <div v-for="s in items" :key="s.id" class="admin-card group flex flex-col items-center rounded-md bg-[var(--color-card)] p-4 pb-2 shadow-[var(--shadow-card)]">
         <img :src="s.imageUrl" :alt="s.name" class="aspect-square w-full max-w-[130px] object-contain transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
         <p class="hand mt-2 text-[18px] leading-tight text-ink">{{ s.name }}</p>
         <p class="cute mt-0.5 text-[11px] text-ink-faint">#{{ s.mood || '未分类' }} · 被拿走 {{ s.downloads }} 次</p>
-        <div class="mt-3 flex w-full items-center gap-2 border-t border-dashed border-[var(--color-line)] pt-2">
+        <div class="mt-3 flex w-full flex-wrap items-center gap-x-2 gap-y-1 border-t border-dashed border-[var(--color-line)] pt-2">
           <el-button size="small" type="primary" link @click="openEdit(s)">✎ 编辑</el-button>
-          <span class="ml-auto inline-flex items-center rounded-full bg-[var(--color-paper-deep)] p-0.5">
+          <span class="order-last flex basis-full items-center justify-center rounded-full bg-[var(--color-paper-deep)] p-0.5 sm:order-none sm:ml-auto sm:inline-flex sm:basis-auto">
             <button type="button" class="sort-btn" title="往前挪" aria-label="往前挪" @click="move(s, -1)">‹</button>
             <button type="button" class="sort-btn" title="往后挪" aria-label="往后挪" @click="move(s, 1)">›</button>
           </span>
-          <el-button size="small" type="danger" link @click="remove(s)">删除</el-button>
+          <el-button size="small" type="danger" link class="ml-auto sm:ml-0" @click="remove(s)">删除</el-button>
         </div>
       </div>
     </div>
 
-    <el-dialog v-model="dialog" :title="editing.id ? '编辑贴纸' : '添加贴纸'" width="600px" destroy-on-close>
+    <el-dialog v-model="dialog" :title="editing.id ? '编辑贴纸' : '添加贴纸'" width="min(600px, 94vw)" destroy-on-close>
       <div class="grid gap-4 sm:grid-cols-[220px_1fr]">
         <div>
           <span class="cute text-[13px] text-ink-soft">图片</span>

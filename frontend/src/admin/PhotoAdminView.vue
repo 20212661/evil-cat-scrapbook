@@ -113,7 +113,7 @@ function onUploaded(url: string) {
       照片墙还是空的。点「添加照片」上传第一张，翻到背面还可以写一句话。
     </p>
 
-    <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-4 2xl:grid-cols-5">
       <div v-for="p in shown" :key="p.id" class="admin-card group relative rounded-md bg-[var(--color-card)] p-2.5 pb-2 shadow-[var(--shadow-card)]">
         <img :src="p.url" :alt="p.title" class="block aspect-[4/3] w-full rounded-[3px] object-cover transition-transform duration-300 group-hover:scale-[1.02]">
         <p class="hand mt-2 truncate text-[17px] leading-tight text-ink">{{ p.title }}</p>
@@ -121,18 +121,18 @@ function onUploaded(url: string) {
           {{ p.takenAt || '日期未填' }}<span v-if="p.tagName"> · #{{ p.tagName }}</span> · {{ p.likes }} 爪
         </p>
         <p v-if="p.backNote" class="hand mt-1 line-clamp-1 text-[13px] italic text-ink-soft">“{{ p.backNote }}”</p>
-        <div class="mt-3 flex w-full items-center gap-2 border-t border-dashed border-[var(--color-line)] pt-2">
+        <div class="mt-3 flex w-full flex-wrap items-center gap-x-2 gap-y-1 border-t border-dashed border-[var(--color-line)] pt-2">
           <el-button size="small" type="primary" link @click="openEdit(p)">✎ 编辑</el-button>
-          <span class="ml-auto inline-flex items-center rounded-full bg-[var(--color-paper-deep)] p-0.5">
+          <span class="order-last flex basis-full items-center justify-center rounded-full bg-[var(--color-paper-deep)] p-0.5 sm:order-none sm:ml-auto sm:inline-flex sm:basis-auto">
             <button type="button" class="sort-btn" title="往前挪" aria-label="往前挪" @click="move(p, -1)">‹</button>
             <button type="button" class="sort-btn" title="往后挪" aria-label="往后挪" @click="move(p, 1)">›</button>
           </span>
-          <el-button size="small" type="danger" link @click="remove(p)">删除</el-button>
+          <el-button size="small" type="danger" link class="ml-auto sm:ml-0" @click="remove(p)">删除</el-button>
         </div>
       </div>
     </div>
 
-    <el-dialog v-model="dialog" :title="editing.id ? '编辑照片' : '添加照片'" width="640px" destroy-on-close>
+    <el-dialog v-model="dialog" :title="editing.id ? '编辑照片' : '添加照片'" width="min(640px, 94vw)" destroy-on-close>
       <div class="grid gap-4 sm:grid-cols-[220px_1fr]">
         <div>
           <span class="cute text-[13px] text-ink-soft">照片</span>

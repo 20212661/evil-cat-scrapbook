@@ -537,7 +537,7 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
 </script>
 
 <template>
-  <div class="flex h-[calc(100vh-150px)] min-h-[560px] flex-col overflow-hidden rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)]">
+  <div class="flex flex-col rounded-md bg-[var(--color-card)] shadow-[var(--shadow-card)] lg:h-[calc(100vh-150px)] lg:min-h-[560px] lg:overflow-hidden">
     <!-- 顶栏 -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--color-line)] px-3 py-2">
       <el-button size="small" @click="router.push('/admin/diary')">← 日记列表</el-button>
@@ -568,9 +568,9 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
       </div>
     </div>
 
-    <div class="flex min-h-0 flex-1">
+    <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
       <!-- 左：素材 -->
-      <aside class="flex w-64 shrink-0 flex-col border-r border-[var(--color-line)]">
+      <aside class="flex w-full max-h-[42vh] shrink-0 flex-col border-t border-[var(--color-line)] lg:order-1 lg:max-h-none lg:w-64 lg:border-t-0 lg:border-r">
         <div class="flex shrink-0 gap-1 border-b border-[var(--color-line)] px-2 py-1.5" role="tablist" aria-label="素材类型">
           <button
             v-for="t in TOOLS"
@@ -588,7 +588,7 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
         <div class="min-h-0 flex-1 overflow-y-auto p-3">
           <template v-if="toolTab === 'photo'">
             <p class="cute mb-2 text-[12px] text-ink-faint">点一下就放到页面中间</p>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-4 gap-2 lg:grid-cols-2">
               <button v-if="entry?.mediaUrl && entry.mediaType === 'image'" type="button" class="mat relative" title="本篇日记的照片" @click="addImage(entry.mediaUrl, 340)">
                 <img :src="entry.mediaUrl" alt="">
                 <span class="absolute left-1 top-1 rounded bg-[var(--color-rose-deep)] px-1 text-[10px] leading-4 text-white">本篇</span>
@@ -601,7 +601,7 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
           </template>
 
           <template v-else-if="toolTab === 'sticker'">
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-6 gap-2 lg:grid-cols-3">
               <button v-for="s in stickers" :key="s.id" type="button" class="mat aspect-square p-1" :title="s.name" @click="addImage(s.imageUrl, 170, false)">
                 <img :src="s.imageUrl" :alt="s.name" class="object-contain" loading="lazy">
               </button>
@@ -641,14 +641,14 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
       </aside>
 
       <!-- 中：画布 -->
-      <div ref="stage" class="desk-stage min-w-0 flex-1 overflow-auto">
+      <div ref="stage" class="desk-stage h-[52vh] min-h-[300px] w-full shrink-0 overflow-auto lg:order-2 lg:h-auto lg:min-h-0 lg:flex-1">
         <div class="flex min-h-full min-w-full items-center justify-center">
           <canvas ref="canvasEl" class="!shadow-[var(--shadow-lift)]" />
         </div>
       </div>
 
       <!-- 右：属性 -->
-      <aside class="flex w-60 shrink-0 flex-col border-l border-[var(--color-line)]">
+      <aside class="flex w-full shrink-0 flex-col border-t border-[var(--color-line)] lg:order-3 lg:w-60 lg:border-t-0 lg:border-l">
         <p class="cute border-b border-[var(--color-line)] px-4 py-2 text-[12px] text-ink-faint">属性</p>
         <div v-if="!active" class="cute flex-1 overflow-y-auto p-4 text-[13px] leading-relaxed text-ink-soft">
           <div class="flex flex-col items-center pb-4 pt-2 text-center">
@@ -656,13 +656,13 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
             <p class="hand mt-2 text-[19px] leading-tight text-ink">点选页面上的东西</p>
             <p class="mt-1 text-[12px] text-ink-faint">选中后这里会出现它的属性</p>
           </div>
-          <ul class="space-y-2 rounded-md bg-[var(--color-paper)] p-3">
+          <ul class="hidden space-y-2 rounded-md bg-[var(--color-paper)] p-3 lg:block">
             <li class="flex justify-between gap-2"><span>移动</span><span class="text-ink-faint">拖动</span></li>
             <li class="flex justify-between gap-2"><span>缩放</span><span class="text-ink-faint">拖四角</span></li>
             <li class="flex justify-between gap-2"><span>旋转</span><span class="text-ink-faint">拖上方小箭头</span></li>
           </ul>
-          <p class="mb-2 mt-4 text-[12px] text-ink-faint">快捷键</p>
-          <ul class="space-y-2">
+          <p class="hidden mb-2 mt-4 text-[12px] text-ink-faint lg:block">快捷键</p>
+          <ul class="hidden space-y-2 lg:block">
             <li class="flex items-center justify-between gap-2"><span>删除</span><kbd class="key">Delete</kbd></li>
             <li class="flex items-center justify-between gap-2"><span>撤销</span><span><kbd class="key">Ctrl</kbd> <kbd class="key">Z</kbd></span></li>
             <li class="flex items-center justify-between gap-2"><span>重做</span><span><kbd class="key">Ctrl</kbd> <kbd class="key">Shift</kbd> <kbd class="key">Z</kbd></span></li>
@@ -733,7 +733,7 @@ watch(toolTab, (t) => { if (t !== 'text' && brushOn.value) toggleBrush() })
       </aside>
     </div>
 
-    <el-dialog v-model="previewOpen" title="前台效果预览（和访客看到的一样）" width="540px" destroy-on-close>
+    <el-dialog v-model="previewOpen" title="前台效果预览（和访客看到的一样）" width="min(540px, 94vw)" destroy-on-close>
       <ScrapbookViewer v-if="previewOpen" :layout-json="previewJson" />
     </el-dialog>
   </div>
