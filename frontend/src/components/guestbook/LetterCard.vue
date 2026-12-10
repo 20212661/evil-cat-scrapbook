@@ -5,8 +5,11 @@ import type { GuestbookMessage } from '@/api/types'
 import { formatDateTime } from '@/utils/format'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import PawIcon from '@/components/deco/PawIcon.vue'
+import CornerSticker from '@/components/deco/CornerSticker.vue'
 
 const props = defineProps<{ message: GuestbookMessage; avatarUrl?: string }>()
+// 隔一封贴一张表情包，太多会挡字
+const showSticker = computed(() => !!props.message.id && props.message.id % 2 === 0)
 
 const style = computed(() =>
   ['letter', 'postcard', 'note'].includes(props.message.letterStyle) ? props.message.letterStyle : 'letter',
@@ -16,6 +19,7 @@ const style = computed(() =>
 <template>
   <!-- 信纸 -->
   <article v-if="style === 'letter'" class="relative rotate-[-0.6deg] bg-[var(--color-card)] p-5 shadow-[var(--shadow-card)] sm:p-6" style="color: #51423B">
+    <CornerSticker v-if="showSticker" :seed="message.id!" :salt="11" class="-bottom-6 -left-5 w-16 sm:w-20" />
     <WashiTape tone="sun" class="absolute -top-3 left-8" :width="80" :rotate="-6" />
     <span class="latin absolute right-4 top-3 text-[17px] opacity-60">{{ formatDateTime(message.createdAt) }}</span>
     <p class="cute paper-lined whitespace-pre-wrap pr-2 pt-1 text-[15px] leading-[1.9rem]">{{ message.content }}</p>
@@ -31,6 +35,7 @@ const style = computed(() =>
 
   <!-- 明信片 -->
   <article v-else-if="style === 'postcard'" class="relative rotate-[0.8deg] p-5 shadow-[var(--shadow-card)]" style="background: var(--color-photo-back); color: #51423B">
+    <CornerSticker v-if="showSticker" :seed="message.id!" :salt="11" class="-bottom-6 -left-5 w-16 sm:w-20" />
     <WashiTape tone="sage" class="absolute -top-3 right-10" :width="80" :rotate="7" />
     <div class="flex gap-4">
       <div class="min-w-0 flex-1 border-r border-dashed border-[rgba(81,66,59,0.4)] pr-4">
@@ -54,6 +59,7 @@ const style = computed(() =>
 
   <!-- 便签 -->
   <article v-else class="note note-rose relative rotate-[1.2deg] !p-5" style="color: #3B2A26">
+    <CornerSticker v-if="showSticker" :seed="message.id!" :salt="11" class="-bottom-6 -left-5 w-16 sm:w-20" />
     <p class="hand whitespace-pre-wrap text-[20px] leading-relaxed">{{ message.content }}</p>
     <p class="hand mt-2 text-right text-[17px]">—— {{ message.nickname }}</p>
     <p class="cute mt-1 text-right text-[11px] opacity-70">{{ formatDateTime(message.createdAt) }}</p>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, watch } from 'vue'
+import { computed, nextTick, onMounted, watch } from 'vue'
 import gsap from 'gsap'
 import { publicApi } from '@/api/public'
 import { useAsync } from '@/composables/useAsync'
@@ -7,12 +7,21 @@ import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import DiaryCard from '@/components/diary/DiaryCard.vue'
 import VideoCard from '@/components/video/VideoCard.vue'
 import StickyNote from '@/components/deco/StickyNote.vue'
-import WashiTape from '@/components/deco/WashiTape.vue'
 import Scribble from '@/components/deco/Scribble.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
+import HeroCollage from '@/components/home/HeroCollage.vue'
+import TodayCat from '@/components/home/TodayCat.vue'
 
 const { data: home, loading, error } = useAsync(() => publicApi.home())
+// 「今日本喵」从整面照片墙里挑；照片墙接口失败时退回首页自带的那几张
+const { data: allPhotos } = useAsync(() => publicApi.photos())
+// 拼贴里用到的照片：头像 + 首页照片里头像以外的前 3 张（和 HeroCollage 的挑法一致）
+const collageUrls = computed(() => {
+  if (!home.value) return []
+  const avatar = home.value.profile.avatarUrl
+  return [avatar, ...home.value.photos.filter((p) => p.url && p.url !== avatar).slice(0, 3).map((p) => p.url)].filter(Boolean) as string[]
+})
 
 const tilts = [-3, 2.5, -2, 3.5, -2.5]
 
@@ -65,20 +74,9 @@ onMounted(() => { if (home.value) dropIn() })
 
       <!-- 主角与便签 -->
       <section class="mt-14 grid items-center gap-10 md:grid-cols-[1.05fr_1fr] md:gap-16">
-        <div class="mx-auto w-full max-w-[400px]" data-drop>
-          <div class="relative">
-            <WashiTape tone="sage" class="absolute -top-4 left-8 z-[3]" :width="110" :rotate="-8" />
-            <WashiTape tone="rose" class="absolute -bottom-4 -right-3 z-[3] hidden sm:inline-block" :width="86" :rotate="12" />
-            <PolaroidCard
-              :src="home.profile.avatarUrl || '/uploads/seed/avatar.svg'"
-              alt="这就是本喵"
-              caption="这就是本喵！"
-              :rotation="-3"
-              ratio="1 / 1"
-              eager
-            />
-          </div>
-          <p class="cute mt-5 text-center text-[13px] text-ink-faint">— 主人偷拍的照片 —</p>
+        <div data-drop>
+          <HeroCollage :avatar="home.profile.avatarUrl || '/uploads/seed/avatar.svg'" :photos="home.photos" />
+          <p class="cute mt-4 text-center text-[13px] text-ink-faint">— 主人手机里翻出来的 —</p>
         </div>
 
         <div class="relative md:pl-10" data-drop>
@@ -96,6 +94,11 @@ onMounted(() => { if (home.value) dropIn() })
           </StickyNote>
         </div>
       </section>
+
+      <!-- 今日本喵 -->
+      <div class="mt-20" data-drop>
+        <TodayCat :photos="allPhotos?.length ? allPhotos : home.photos" :exclude="collageUrls" />
+      </div>
 
       <!-- 最近的小日子 -->
       <section class="mt-20">

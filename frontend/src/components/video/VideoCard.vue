@@ -28,14 +28,15 @@ void props
         <span class="film-holes absolute inset-x-0 top-0 z-[2] h-3.5" aria-hidden="true" />
         <span class="film-holes absolute inset-x-0 bottom-0 z-[2] h-3.5" aria-hidden="true" />
         <div class="relative mx-0 my-3.5 aspect-video overflow-hidden bg-[var(--color-paper-deep)]">
-          <img
-            v-if="video.coverUrl"
-            :src="video.coverUrl"
-            :alt="video.title"
-            class="h-full w-full object-cover transition-transform duration-500 group-hover/play:scale-105"
-            loading="lazy"
-            decoding="async"
-          >
+          <div v-if="video.coverUrl" class="film h-full w-full">
+            <img
+              :src="video.coverUrl"
+              :alt="video.title"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover/play:scale-105"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
           <div v-else class="flex h-full w-full items-center justify-center bg-[var(--color-kraft)]">
             <img src="/stickers/huh.png" alt="" class="h-3/4 opacity-80">
           </div>

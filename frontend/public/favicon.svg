@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 本喵的脸：白底、橘色头顶、粉耳朵，小尺寸下也认得出 -->
+  <defs>
+    <clipPath id="h"><path d="M9 40 Q7 22 18 17 L15 4 L27 13 Q32 12 37 13 L49 4 L46 17 Q57 22 55 40 Q53 58 32 58 Q11 58 9 40 Z"/></clipPath>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#F6F0E4"/>
-  <g fill="#51423B">
-    <ellipse cx="32" cy="42" rx="14" ry="11.5"/>
-    <ellipse cx="14" cy="28" rx="5.5" ry="7.5" transform="rotate(-22 14 28)"/>
-    <ellipse cx="25.5" cy="17" rx="5.5" ry="7.8" transform="rotate(-7 25.5 17)"/>
-    <ellipse cx="38.5" cy="17" rx="5.5" ry="7.8" transform="rotate(7 38.5 17)"/>
-    <ellipse cx="50" cy="28" rx="5.5" ry="7.5" transform="rotate(22 50 28)"/>
+  <path d="M9 40 Q7 22 18 17 L15 4 L27 13 Q32 12 37 13 L49 4 L46 17 Q57 22 55 40 Q53 58 32 58 Q11 58 9 40 Z" fill="#FFFDF8"/>
+  <g clip-path="url(#h)">
+    <ellipse cx="32" cy="14" rx="28" ry="13" fill="#F2A65E"/>
+    <ellipse cx="53" cy="40" rx="8" ry="10" fill="#F2A65E"/>
+    <path d="M29 15 L30 23 M35 15 L34 23" stroke="#D9803C" stroke-width="2.4" stroke-linecap="round"/>
   </g>
+  <path d="M18 9 L20 15 L25 13 Z M46 9 L39 13 L44 15 Z" fill="#F5B3B3"/>
+  <path d="M9 40 Q7 22 18 17 L15 4 L27 13 Q32 12 37 13 L49 4 L46 17 Q57 22 55 40 Q53 58 32 58 Q11 58 9 40 Z" fill="none" stroke="#51423B" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="23" cy="36" r="3.4" fill="#51423B"/>
+  <circle cx="41" cy="36" r="3.4" fill="#51423B"/>
+  <path d="M29.5 43 L34.5 43 L32 46 Z" fill="#F08A8A"/>
 </svg>

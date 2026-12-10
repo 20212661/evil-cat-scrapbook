@@ -10,6 +10,7 @@ import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
+import CornerSticker from '@/components/deco/CornerSticker.vue'
 
 const { data: memories, loading, error } = useAsync(() => publicApi.memories())
 
@@ -96,15 +97,17 @@ async function drawRandom() {
         />
         <div class="relative">
           <WashiTape :tone="TONE[m.milestoneType] ?? 'rose'" class="absolute -top-3 left-1/2 z-[2] -translate-x-1/2" :width="100" :rotate="i % 2 ? -5 : 5" />
-          <div class="polaroid polaroid-tilt polaroid-hover p-3 pb-4" :style="{ '--rot': `${i % 2 ? 1.6 : -1.6}deg` }">
-            <img
-              v-if="m.photoUrl"
-              :src="m.photoUrl"
-              :alt="m.title"
-              class="block aspect-[4/3] w-full bg-[var(--color-paper-deep)] object-cover"
-              loading="lazy"
-              decoding="async"
-            >
+          <div class="polaroid polaroid-tilt polaroid-hover relative p-3 pb-4" :style="{ '--rot': `${i % 2 ? 1.6 : -1.6}deg` }">
+            <CornerSticker v-if="i % 2 === 0" :seed="m.id ?? i" :salt="3" class="-right-6 top-[46%] w-20 sm:w-24" />
+            <div v-if="m.photoUrl" class="film">
+              <img
+                :src="m.photoUrl"
+                :alt="m.title"
+                class="block aspect-[4/3] w-full bg-[var(--color-paper-deep)] object-cover"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
             <div v-else class="flex aspect-[4/3] w-full items-center justify-center bg-[var(--color-paper-deep)]">
               <img src="/stickers/shine.png" alt="" class="w-24 opacity-60">
             </div>

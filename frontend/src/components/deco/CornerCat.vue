@@ -3,11 +3,12 @@
  * 桌角的小猫：坐在宽屏左下角，偶尔眨眼、摆尾巴；点它会"喵~"一声。
  * 节日时戴上对应的小帽子。窄屏没有桌面空位，不显示。
  */
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, ref, useId } from 'vue'
 import FestivalHat from './FestivalHat.vue'
 import { useFestival } from '@/composables/useFestival'
 
 const { festival } = useFestival()
+const uid = useId()
 
 const LINES = ['喵~', '摸摸头？', '饿了', '罐头呢？', '本喵在巡视', '呼噜呼噜…']
 const bubble = ref<string | null>(null)
@@ -32,23 +33,39 @@ onBeforeUnmount(() => clearTimeout(timer))
       <FestivalHat :festival="festival" />
     </div>
     <button type="button" class="corner-cat block w-full cursor-pointer" aria-label="戳一下小猫" title="戳一下小猫" @click="meow">
-      <svg viewBox="0 0 120 110" class="doodle block w-full" fill="var(--color-card)" stroke="var(--color-ink)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 120 110" class="doodle block w-full" fill="var(--cat-white)" stroke="var(--cat-line)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath :id="`cc-head-${uid}`"><path d="M22 50 Q20 22 40 16 L36 0 L54 12 Q60 11 66 12 L84 0 L80 16 Q100 22 98 50 Q96 70 60 70 Q24 70 22 50 Z" /></clipPath>
+          <clipPath :id="`cc-body-${uid}`"><path d="M30 110 Q24 66 46 56 L76 56 Q96 66 90 110 Z" /></clipPath>
+        </defs>
         <!-- 尾巴 -->
-        <path class="cc-tail" d="M84 100 Q112 98 110 74 Q108 58 98 60" fill="none" stroke-width="5" />
+        <g class="cc-tail">
+          <path d="M84 100 Q112 98 110 74 Q108 58 98 60" fill="none" stroke-width="9" />
+          <path d="M84 100 Q112 98 110 74 Q108 58 98 60" fill="none" stroke="var(--cat-orange)" stroke-width="4.5" />
+        </g>
         <!-- 身体 -->
-        <path d="M30 110 Q24 66 46 56 L76 56 Q96 66 90 110 Z" />
+        <path d="M30 110 Q24 66 46 56 L76 56 Q96 66 90 110 Z" stroke="none" />
+        <ellipse :clip-path="`url(#cc-body-${uid})`" cx="86" cy="84" rx="16" ry="20" fill="var(--cat-orange)" stroke="none" />
+        <path d="M30 110 Q24 66 46 56 L76 56 Q96 66 90 110 Z" fill="none" />
         <path d="M48 110 L48 94 M70 110 L70 94" fill="none" stroke-width="2.6" />
         <!-- 头 -->
-        <path d="M22 50 Q20 22 40 16 L36 0 L54 12 Q60 11 66 12 L84 0 L80 16 Q100 22 98 50 Q96 70 60 70 Q24 70 22 50 Z" />
-        <g class="cc-blink">
-          <circle cx="46" cy="40" r="3.4" fill="var(--color-ink)" stroke="none" />
-          <circle cx="74" cy="40" r="3.4" fill="var(--color-ink)" stroke="none" />
+        <path d="M22 50 Q20 22 40 16 L36 0 L54 12 Q60 11 66 12 L84 0 L80 16 Q100 22 98 50 Q96 70 60 70 Q24 70 22 50 Z" stroke="none" />
+        <g :clip-path="`url(#cc-head-${uid})`" stroke="none">
+          <ellipse cx="60" cy="14" rx="48" ry="19" fill="var(--cat-orange)" />
+          <ellipse cx="94" cy="50" rx="10" ry="12" fill="var(--cat-orange)" />
         </g>
-        <path d="M56 48 L64 48 L60 53 Z" fill="var(--color-rose-deep)" stroke="none" />
+        <path d="M54 18 L56 29 M60 16 L60 29 M66 18 L64 29" stroke="var(--cat-orange-deep)" stroke-width="2.4" fill="none" />
+        <path d="M40 6 L42 14 L50 12 Z M80 6 L70 12 L78 14 Z" fill="var(--cat-pink)" stroke="none" />
+        <path d="M22 50 Q20 22 40 16 L36 0 L54 12 Q60 11 66 12 L84 0 L80 16 Q100 22 98 50 Q96 70 60 70 Q24 70 22 50 Z" fill="none" />
+        <g class="cc-blink">
+          <circle cx="46" cy="40" r="3.4" fill="var(--cat-line)" stroke="none" />
+          <circle cx="74" cy="40" r="3.4" fill="var(--cat-line)" stroke="none" />
+        </g>
+        <path d="M56 48 L64 48 L60 53 Z" fill="var(--cat-pink)" stroke-width="1.6" />
         <path d="M60 53 Q56 59 52 56 M60 53 Q64 59 68 56" fill="none" stroke-width="2.4" />
         <path d="M38 50 L20 46 M38 56 L22 58 M82 50 L100 46 M82 56 L98 58" fill="none" stroke-width="2" />
-        <ellipse cx="38" cy="52" rx="5" ry="3" fill="var(--color-rose)" stroke="none" opacity=".55" />
-        <ellipse cx="82" cy="52" rx="5" ry="3" fill="var(--color-rose)" stroke="none" opacity=".55" />
+        <ellipse cx="38" cy="52" rx="5" ry="3" fill="#F08A8A" stroke="none" opacity=".45" />
+        <ellipse cx="82" cy="52" rx="5" ry="3" fill="#F08A8A" stroke="none" opacity=".45" />
       </svg>
     </button>
   </div>

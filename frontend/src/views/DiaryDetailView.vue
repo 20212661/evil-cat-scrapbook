@@ -10,6 +10,7 @@ import PawStamp from '@/components/deco/PawStamp.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
+import CornerSticker from '@/components/deco/CornerSticker.vue'
 
 const route = useRoute()
 
@@ -66,6 +67,9 @@ const showVideo = computed(() => !!entry.value && entry.value.mediaType === 'vid
         <span class="stamp !text-[20px]">{{ entry?.diaryDate }}</span>
         <span class="text-2xl leading-none">{{ entry?.mood }} {{ entry?.weather }}</span>
         <PawStamp :count="entry?.likes ?? 0" type="diary" :id="entry!.id!" />
+        <span class="relative ml-auto h-14 w-20 sm:w-24" aria-hidden="true">
+          <CornerSticker :seed="entry!.id!" :salt="7" class="-top-6 right-0 w-20 sm:w-24" />
+        </span>
       </div>
 
       <!-- 后台手账编辑器排过的页面：原样渲染 -->

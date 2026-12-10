@@ -60,14 +60,16 @@ function onClick() {
 
       <!-- 正面 -->
       <div class="flip-face relative">
-        <img
-          :src="src"
-          :alt="alt ?? caption ?? '猫咪照片'"
-          class="block w-full bg-[var(--color-paper-deep)] object-cover"
-          :style="{ aspectRatio: ratio }"
-          :loading="eager ? 'eager' : 'lazy'"
-          decoding="async"
-        />
+        <div :class="{ film: !src.includes('/stickers/') }">
+          <img
+            :src="src"
+            :alt="alt ?? caption ?? '猫咪照片'"
+            class="block w-full bg-[var(--color-paper-deep)] object-cover"
+            :style="{ aspectRatio: ratio }"
+            :loading="eager ? 'eager' : 'lazy'"
+            decoding="async"
+          />
+        </div>
         <button
           v-if="zoomable"
           type="button"

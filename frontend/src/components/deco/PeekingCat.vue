@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /** 页面加载时从纸张上沿探出脑袋的涂鸦猫，之后隔一会儿换个位置再探一次。 */
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref, useId } from 'vue'
 import gsap from 'gsap'
 import FestivalHat from './FestivalHat.vue'
 import { useFestival } from '@/composables/useFestival'
 
 const { festival } = useFestival()
+const headClip = `peek-head-${useId()}`
 
 // 鼠标停在拍立得上时，眼睛和脑袋转过去看
 const look = reactive({ x: 0, y: 0, tilt: 0 })
@@ -61,17 +62,24 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="pointer-events-none absolute bottom-full left-0 right-0 z-0 hidden h-[124px] overflow-hidden sm:block" aria-hidden="true">
-    <div ref="cat" class="absolute bottom-0 left-[77%] w-[132px] text-[var(--color-ink)] will-change-transform">
+    <div ref="cat" class="absolute bottom-0 left-[77%] w-[132px] text-[var(--cat-line)] will-change-transform">
       <div class="peek-head" :style="{ transform: `rotate(${look.tilt}deg)` }">
       <div v-if="festival" class="absolute left-[60px] top-[-26px] h-[40px] w-[36px] -rotate-6">
         <FestivalHat :festival="festival" />
       </div>
       <svg viewBox="0 0 160 96" class="doodle block w-full" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <!-- 头 -->
-        <path d="M32,96 Q28,40 64,32 L54,4 L86,28 Q106,24 116,28 L148,4 L138,32 Q172,42 168,96 Z" fill="var(--color-desk)" />
+        <defs><clipPath :id="headClip"><path d="M32,96 Q28,40 64,32 L54,4 L86,28 Q106,24 116,28 L148,4 L138,32 Q172,42 168,96 Z" /></clipPath></defs>
+        <!-- 头：白底，头顶和右脸颊是本喵的橘色，粉耳朵 -->
+        <path d="M32,96 Q28,40 64,32 L54,4 L86,28 Q106,24 116,28 L148,4 L138,32 Q172,42 168,96 Z" fill="var(--cat-white)" stroke="none" />
+        <g :clip-path="`url(#${headClip})`" stroke="none">
+          <ellipse cx="100" cy="28" rx="84" ry="22" fill="var(--cat-orange)" />
+          <ellipse cx="160" cy="72" rx="18" ry="20" fill="var(--cat-orange)" />
+        </g>
+        <path d="M60,14 L66,30 L78,27 Z M142,14 L124,28 L136,30 Z" fill="var(--cat-pink)" stroke="none" />
+        <path d="M32,96 Q28,40 64,32 L54,4 L86,28 Q106,24 116,28 L148,4 L138,32 Q172,42 168,96 Z" />
         <!-- 爪子搭在纸边 -->
-        <rect x="24" y="72" width="32" height="24" rx="12" fill="var(--color-desk)" />
-        <rect x="104" y="72" width="32" height="24" rx="12" fill="var(--color-desk)" />
+        <rect x="24" y="72" width="32" height="24" rx="12" fill="var(--cat-white)" />
+        <rect x="104" y="72" width="32" height="24" rx="12" fill="var(--cat-white)" />
         <path d="M34,76 L34,92 M44,76 L44,92 M114,76 L114,92 M124,76 L124,92" stroke-width="3" />
         <!-- 脸 -->
         <g class="peek-eyes" :style="{ transform: `translate(${look.x}px, ${look.y}px)` }">
@@ -80,10 +88,10 @@ onBeforeUnmount(() => {
             <circle cx="122" cy="58" r="4.5" fill="currentColor" stroke="none" />
           </g>
         </g>
-        <path d="M94,70 L106,70 L100,78 Z" fill="var(--color-rose-deep)" stroke="none" />
+        <path d="M94,70 L106,70 L100,78 Z" fill="var(--cat-pink)" stroke-width="2.5" />
         <path d="M100,78 Q93,88 86,82 M100,78 Q107,88 114,82" stroke-width="3.5" />
         <path d="M68,66 L44,60 M68,74 L46,76 M130,66 L154,60 M130,74 L152,76" stroke-width="2.5" />
-        <path d="M82,34 L86,48 M96,32 L96,46 M110,34 L106,48" stroke-width="4" />
+        <path d="M82,34 L86,48 M96,32 L96,46 M110,34 L106,48" stroke="var(--cat-orange-deep)" stroke-width="4" />
       </svg>
       </div>
     </div>

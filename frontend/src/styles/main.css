@@ -109,12 +109,20 @@ html:root {
     --color-photo-frame: #FFFDF8;
     --color-photo-ink: #51423B;
     --color-photo-back: #E5CFAD;
-
+    /* 本喵配色：全站手绘小猫都用这一套（白底、橘色头顶和尾巴、粉耳朵、深棕轮廓），日夜都是一只白猫 */
+    --cat-white: #FFFDF8;
+    --cat-orange: #F2A65E;
+    --cat-orange-deep: #D9803C;
+    --cat-pink: #F5B3B3;
+    --cat-line: #51423B;
   }
   html.night {
     --color-photo-frame: #D9CDB8;
     --color-photo-ink: #4A3B34;
     --color-photo-back: #C4AE89;
+    /* 夜里被台灯照着，白毛稍微压暗一点，和拍立得相框一致 */
+    --cat-white: #EFE5D4;
+    --cat-orange: #E39A55;
   }
 
   html {
@@ -271,6 +279,38 @@ html:root {
     transform: rotateY(180deg);
   }
 
+  /* ---------- 胶片质感 ----------
+     手机随手拍的照片明暗、冷暖都不一样，套一层很淡的暖色胶片滤镜 + 颗粒 + 暗角，看起来像同一卷胶卷。
+     只改显示效果，原图文件不动；鼠标停上去恢复原色，灯箱和日记详情里也是原图。 */
+  .film { position: relative; overflow: hidden; }
+  .film > img {
+    filter: sepia(0.16) saturate(0.9) contrast(1.05) brightness(1.03) hue-rotate(-6deg);
+    transition: filter 0.45s ease;
+  }
+  .film::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(70, 45, 20, 0.22) 100%),
+      linear-gradient(160deg, rgba(255, 214, 160, 0.12), rgba(120, 80, 40, 0.06)),
+      var(--grain-strong);
+    background-size: auto, auto, 180px 180px;
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+    transition: opacity 0.45s ease;
+  }
+  .film:hover > img,
+  .polaroid-hover:hover .film > img,
+  .group:hover .film > img,
+  .group\/play:hover .film > img { filter: none; }
+  .film:hover::after,
+  .polaroid-hover:hover .film::after,
+  .group:hover .film::after,
+  .group\/play:hover .film::after { opacity: 0; }
+  html.night .film > img { filter: sepia(0.16) saturate(0.85) contrast(1.05) brightness(0.92) hue-rotate(-6deg); }
+
   /* ---------- 印章、标签 ---------- */
   .stamp {
     font-family: var(--font-hand);
@@ -316,7 +356,7 @@ html:root {
   .section-title::after {
     content: "";
     position: absolute;
-    left: 34px;
+    left: 44px;
     right: -10px;
     bottom: -2px;
     height: 13px;
@@ -326,7 +366,7 @@ html:root {
     border-radius: 3px 10px 4px 12px;
     transform: rotate(-1.2deg);
   }
-  .section-title img { width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; transform: rotate(-10deg); }
+  .section-title img { width: 46px; height: 40px; flex-shrink: 0; object-fit: contain; margin: -12px -2px -8px -6px; transform: rotate(-10deg); filter: drop-shadow(1px 2px 1px rgba(60, 45, 30, 0.2)); }
   html.night .section-title::after { opacity: 0.55; }
 
   /* ---------- 手绘分割线 ---------- */

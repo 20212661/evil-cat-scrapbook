@@ -4,6 +4,7 @@ import type { DiaryEntry } from '@/api/types'
 import { excerpt, formatDateWithWeekday } from '@/utils/format'
 import PawStamp from '@/components/deco/PawStamp.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
+import CornerSticker from '@/components/deco/CornerSticker.vue'
 
 const props = withDefaults(defineProps<{ entry: DiaryEntry; index?: number }>(), { index: 0 })
 
@@ -30,13 +31,16 @@ void props
           class="polaroid polaroid-tilt polaroid-hover relative block p-3 pb-4"
           :style="{ '--rot': `${tilts[index % 5]}deg` }"
         >
-          <img
-            :src="cover(entry)"
-            :alt="entry.title"
-            class="block aspect-[4/3] w-full bg-[var(--color-paper-deep)] object-cover"
-            loading="lazy"
-            decoding="async"
-          >
+          <CornerSticker v-if="(entry.id ?? index) % 3 !== 1" :seed="entry.id ?? index" class="-right-5 -top-7 w-20 sm:w-24" />
+          <div :class="{ film: !cover(entry).includes('/stickers/') }">
+            <img
+              :src="cover(entry)"
+              :alt="entry.title"
+              class="block aspect-[4/3] w-full bg-[var(--color-paper-deep)] object-cover"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
           <div class="px-1 pt-3">
             <div class="cute flex items-center justify-between text-[13px] opacity-80">
               <span>{{ formatDateWithWeekday(entry.diaryDate) }}</span>
