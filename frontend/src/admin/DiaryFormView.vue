@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 import { adminApi } from '@/api/admin'
 import type { DiaryEntry, MediaType } from '@/api/types'
-import { excerpt, formatDateWithWeekday, todayIso } from '@/utils/format'
+import { diaryCover, excerpt, formatDateWithWeekday, todayIso } from '@/utils/format'
 import ImageUploader from '@/admin/components/ImageUploader.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 
@@ -47,7 +47,7 @@ onMounted(async () => {
   }
 })
 
-const cover = computed(() => form.previewUrl || form.mediaUrl || '/stickers/box.png')
+const cover = computed(() => diaryCover(form))
 
 function validate(): string | null {
   if (!form.title.trim()) return '标题还没写'
@@ -86,7 +86,7 @@ function setMediaType(t: MediaType) {
 <template>
   <div v-loading="loading" class="grid gap-8 xl:grid-cols-[1fr_340px]">
     <section class="rounded-md bg-[var(--color-card)] p-6 shadow-[var(--shadow-card)]">
-      <div class="grid gap-5 sm:grid-cols-[220px_1fr]">
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-[220px_minmax(0,1fr)]">
         <label class="block">
           <span class="cute text-[13px] text-ink-soft">日期</span>
           <el-date-picker v-model="form.diaryDate" type="date" value-format="YYYY-MM-DD" class="!w-full" />
@@ -139,6 +139,7 @@ function setMediaType(t: MediaType) {
             </el-radio-group>
             <ImageUploader
               v-if="form.mediaType !== 'none'"
+              class="min-w-0 max-w-full"
               :model-value="form.mediaUrl ?? ''"
               :type="form.mediaType === 'video' ? 'video' : 'image'"
               :hint="form.mediaType === 'video' ? '建议 1 分钟内，mp4 / webm' : '建议横向照片'"

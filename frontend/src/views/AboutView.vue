@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { publicApi } from '@/api/public'
 import { useAsync } from '@/composables/useAsync'
 import { splitTags } from '@/utils/format'
@@ -8,8 +9,14 @@ import WashiTape from '@/components/deco/WashiTape.vue'
 import DoodleCat from '@/components/deco/DoodleCat.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
+import CatAgeCard from '@/components/about/CatAgeCard.vue'
+import PhotoBoothStrip from '@/components/about/PhotoBoothStrip.vue'
 
 const { data: profile, loading } = useAsync(() => publicApi.profile())
+// 本喵档案：到家的日子取纪念册里「第一次到家」那一条；大头贴从照片墙里挑
+const { data: memories } = useAsync(() => publicApi.memories())
+const { data: photos } = useAsync(() => publicApi.photos())
+const homeDate = computed(() => memories.value?.find((m) => m.milestoneType === 'first_home')?.memoryDate ?? null)
 
 const tones = ['rose', 'sage', 'sun', 'kraft'] as const
 </script>
@@ -104,5 +111,11 @@ const tones = ['rose', 'sage', 'sun', 'kraft'] as const
         </div>
       </div>
     </div>
+
+    <!-- 本喵档案：实时年龄 + 大头贴照片条 -->
+    <section v-if="profile?.name" class="mt-16 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <CatAgeCard :birthday="profile.birthday" :home-date="homeDate" :name="profile.name" />
+      <PhotoBoothStrip v-if="photos?.length" :photos="photos" />
+    </section>
   </div>
 </template>

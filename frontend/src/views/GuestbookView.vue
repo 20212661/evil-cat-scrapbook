@@ -9,11 +9,14 @@ import WashiTape from '@/components/deco/WashiTape.vue'
 import LetterCard from '@/components/guestbook/LetterCard.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
+import { assignStickers } from '@/constants/stickers'
 
 const PAGE_SIZE = 8
 const messages = ref<GuestbookMessage[]>([])
 const total = ref(0)
 const loading = ref(false)
+// 偶数编号的信贴一张表情包，贴出来的相邻两封不撞款
+const letterStickers = computed(() => assignStickers(messages.value.map((m) => (m.id && m.id % 2 === 0 ? m.id : null)), 11))
 const error = ref<string | null>(null)
 const hasMore = computed(() => messages.value.length < total.value)
 
@@ -196,7 +199,7 @@ async function submit() {
         <LoadingCat v-else-if="loading && !messages.length" text="正在拆信…" />
         <EmptyDoodle v-else-if="!loading && !messages.length" message="信箱还是空的，来做第一个给本喵写信的人吧。" variant="sit" />
         <div v-else class="space-y-7">
-          <LetterCard v-for="m in messages" :key="m.id" :message="m" :avatar-url="profile?.avatarUrl" />
+          <LetterCard v-for="(m, i) in messages" :key="m.id" :message="m" :avatar-url="profile?.avatarUrl" :sticker="letterStickers[i]" />
         </div>
         <div v-if="hasMore" class="mt-6 text-center">
           <button type="button" class="btn-hand btn-hand-outline" :disabled="loading" @click="load()">{{ loading ? '拆信中…' : '再拆几封' }}</button>

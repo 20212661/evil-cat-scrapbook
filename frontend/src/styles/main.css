@@ -377,6 +377,14 @@ html:root {
     background-size: 60px 10px;
   }
 
+  /* ---------- 日记列表的月份分隔条 ---------- */
+  .month-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+  }
+
   /* ---------- 首页统计印章 ---------- */
   .stat-stamp {
     display: inline-flex;

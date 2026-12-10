@@ -1,10 +1,13 @@
 <script setup lang="ts">
-/** 贴在卡片角上的一张本喵表情包。按 seed 固定挑图和角度；纯装饰，不挡点击。位置和大小由外面传 class。 */
+/**
+ * 贴在卡片角上的一张本喵表情包。纯装饰，不挡点击。位置和大小由外面传 class。
+ * 一般按 seed 固定挑图和角度；列表页由外面用 assignStickers 统一分配好再传 pick 进来，保证相邻两张不撞款。
+ */
 import { computed } from 'vue'
-import { stickerFor } from '@/constants/stickers'
+import { stickerFor, type StickerPick } from '@/constants/stickers'
 
-const props = withDefaults(defineProps<{ seed: number; salt?: number }>(), { salt: 0 })
-const pick = computed(() => stickerFor(props.seed, props.salt))
+const props = withDefaults(defineProps<{ seed?: number; salt?: number; pick?: StickerPick | null }>(), { seed: 0, salt: 0, pick: null })
+const pick = computed(() => props.pick ?? stickerFor(props.seed, props.salt))
 </script>
 
 <template>

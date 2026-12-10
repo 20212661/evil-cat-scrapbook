@@ -35,7 +35,20 @@
     </div>
 
     <!-- 散落的贴纸 -->
-    <img src="/stickers/fish.png" alt="" class="absolute bottom-[18%] right-[4%] w-24 rotate-[-14deg] opacity-80 drop-shadow-[1px_3px_2px_rgba(60,45,30,0.25)]">
-    <img src="/stickers/shine.png" alt="" class="absolute left-[6%] top-[62%] w-20 rotate-12 opacity-80">
+    <!-- 一条小鱼干（桌上已经有桌角猫了，这里只放猫的玩具和零食，不再放猫） -->
+    <svg viewBox="0 0 120 60" class="absolute bottom-[18%] right-[3.5%] w-28 rotate-[-14deg] drop-shadow-[1px_3px_2px_rgba(60,45,30,0.25)]" fill="none" stroke="#51423B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 30 Q34 8 70 12 Q92 15 100 30 Q92 45 70 48 Q34 52 12 30 Z" fill="#E2C49A" />
+      <path d="M100 30 L116 16 L113 30 L116 44 Z" fill="#E2C49A" />
+      <path d="M42 20 Q48 30 42 40 M56 18 Q62 30 56 42 M70 18 Q76 30 70 42" stroke="#C49A66" stroke-width="2.5" />
+      <circle cx="26" cy="27" r="3.2" fill="#51423B" stroke="none" />
+      <path d="M14 34 Q20 36 24 34" stroke-width="2" />
+    </svg>
+    <!-- 一团毛线球，线头拖出去一截 -->
+    <svg viewBox="0 0 110 90" class="absolute left-[4.5%] top-[60%] w-24 rotate-6 drop-shadow-[1px_3px_2px_rgba(60,45,30,0.22)]" fill="none" stroke="#51423B" stroke-width="3" stroke-linecap="round">
+      <path d="M62 62 Q80 80 100 70 Q108 66 104 58" stroke="#C48481" stroke-width="2.5" />
+      <circle cx="40" cy="44" r="32" fill="#DBA3A0" />
+      <path d="M14 34 Q40 50 68 30 M10 48 Q40 64 72 44 M18 64 Q44 76 66 60 M30 14 Q22 44 34 74 M48 12 Q60 44 50 76" stroke="#B9706C" stroke-width="2.5" />
+      <circle cx="40" cy="44" r="32" />
+    </svg>
   </div>
 </template>

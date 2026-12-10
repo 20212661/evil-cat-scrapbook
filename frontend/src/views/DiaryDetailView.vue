@@ -4,13 +4,14 @@ import { useRoute } from 'vue-router'
 import { publicApi } from '@/api/public'
 import type { DiaryDetail } from '@/api/types'
 import { useAsync } from '@/composables/useAsync'
-import { paragraphs } from '@/utils/format'
+import { diaryCover, paragraphs } from '@/utils/format'
 import ScrapbookViewer from '@/components/scrapbook/ScrapbookViewer.vue'
 import PawStamp from '@/components/deco/PawStamp.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 import CornerSticker from '@/components/deco/CornerSticker.vue'
+import CatTv from '@/components/video/CatTv.vue'
 
 const route = useRoute()
 
@@ -19,10 +20,7 @@ const { data: detail, loading, error, reload } = useAsync<DiaryDetail>(() => pub
 // 从上一篇/下一篇切换过来时重新加载
 watch(() => route.params.id, () => reload())
 
-function coverOf(e: { previewUrl: string | null; mediaUrl: string | null } | null | undefined) {
-  if (!e) return ''
-  return e.previewUrl || e.mediaUrl || '/stickers/box.png'
-}
+const coverOf = diaryCover
 
 const entry = computed(() => detail.value?.entry ?? null)
 const hasLayout = computed(() => !!entry.value?.layoutJson)
@@ -103,15 +101,17 @@ const showVideo = computed(() => !!entry.value && entry.value.mediaType === 'vid
             style="transform: rotate(-0.6deg)"
           >
         </figure>
-        <video
-          v-if="showVideo && entry!.mediaUrl"
-          :src="entry!.mediaUrl"
-          :poster="entry!.previewUrl || undefined"
-          controls
-          playsinline
-          preload="metadata"
-          class="my-7 w-full rounded-md bg-black shadow-[var(--shadow-card)]"
-        />
+        <!-- 视频装进和猫咪影院同一台猫耳小电视 -->
+        <CatTv v-if="showVideo && entry!.mediaUrl" :channel="entry!.id ?? 1" soft class="my-7">
+          <video
+            :src="entry!.mediaUrl"
+            :poster="entry!.previewUrl || undefined"
+            controls
+            playsinline
+            preload="metadata"
+            class="mx-auto block max-h-[70vh] w-full bg-black object-contain"
+          />
+        </CatTv>
 
         <div v-if="flatLength(entry!.content) > 0 && !layoutHasBody" class="mt-6">
           <p v-for="(p, i) in paragraphs(entry!.content)" :key="i" class="cute relative text-[17px] leading-[2rem] text-ink">

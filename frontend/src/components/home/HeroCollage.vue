@@ -7,11 +7,12 @@ import { computed } from 'vue'
 import type { Photo } from '@/api/types'
 import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
+import { AVATAR_CAPTION, pickCollagePhotos } from '@/utils/collage'
 
 const props = defineProps<{ avatar: string; photos: Photo[] }>()
 
-// 头像以外挑 3 张：优先横图放上下两个横向位置，竖图放右下
-const picks = computed(() => props.photos.filter((p) => p.url && p.url !== props.avatar).slice(0, 3))
+// 头像以外挑 3 张（跳过和头像同名的照片，挑法见 utils/collage）
+const picks = computed(() => pickCollagePhotos(props.avatar, props.photos))
 const enough = computed(() => picks.value.length >= 3)
 
 // 每个位置：左/上（占容器宽度的百分比）、宽度、角度、图片比例、叠放顺序、胶带
@@ -29,7 +30,7 @@ const SLOTS = [
     <!-- 主角：头像 -->
     <div class="absolute left-[1%] top-[4%] z-[2] w-[54%]">
       <WashiTape tone="sage" class="absolute -top-3 left-6 z-[5]" :width="96" :rotate="-8" />
-      <PolaroidCard :src="avatar" alt="这就是本喵" caption="这就是本喵！" :rotation="-4" ratio="1 / 1" eager class="!block" />
+      <PolaroidCard :src="avatar" alt="这就是本喵" :caption="AVATAR_CAPTION" :rotation="-4" ratio="1 / 1" eager class="!block" />
     </div>
     <div
       v-for="(p, i) in picks"
@@ -53,6 +54,6 @@ const SLOTS = [
   <div v-else class="relative mx-auto w-full max-w-[400px]">
     <WashiTape tone="sage" class="absolute -top-4 left-8 z-[3]" :width="110" :rotate="-8" />
     <WashiTape tone="rose" class="absolute -bottom-4 -right-3 z-[3] hidden sm:inline-block" :width="86" :rotate="12" />
-    <PolaroidCard :src="avatar" alt="这就是本喵" caption="这就是本喵！" :rotation="-3" ratio="1 / 1" eager />
+    <PolaroidCard :src="avatar" alt="这就是本喵" :caption="AVATAR_CAPTION" :rotation="-3" ratio="1 / 1" eager />
   </div>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import gsap from 'gsap'
 import { publicApi } from '@/api/public'
 import type { MemoryItem } from '@/api/types'
@@ -11,6 +11,7 @@ import WashiTape from '@/components/deco/WashiTape.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 import CornerSticker from '@/components/deco/CornerSticker.vue'
+import { assignStickers } from '@/constants/stickers'
 
 const { data: memories, loading, error } = useAsync(() => publicApi.memories())
 
@@ -28,6 +29,15 @@ const TONE: Record<string, 'rose' | 'sage' | 'sun' | 'kraft'> = {
   growth: 'sage',
   other: 'rose',
 }
+
+// 每年第一条纪念的位置挂年份标签（纪念册按日期从早到晚排）
+const yearStarts = computed(() => (memories.value ?? []).map((m, i, list) => {
+  const y = (m.memoryDate ?? '').slice(0, 4)
+  return y && (i === 0 || (list[i - 1].memoryDate ?? '').slice(0, 4) !== y) ? y : null
+}))
+
+// 隔一张贴一张，贴出来的相邻两张不撞款
+const memoryStickers = computed(() => assignStickers((memories.value ?? []).map((m, i) => (i % 2 === 0 ? m.id ?? i : null)), 3))
 
 const random = ref<MemoryItem | null>(null)
 const randomEl = ref<HTMLElement>()
@@ -95,10 +105,17 @@ async function drawRandom() {
           :class="i % 2 ? 'sm:-left-2.5' : 'sm:left-auto sm:-right-2.5'"
           aria-hidden="true"
         />
+        <!-- 每年的第一条：在时间线上挂一个年份标签，翻纪念册时一眼看出到了哪一年 -->
+        <span
+          v-if="yearStarts[i]"
+          class="year-tag absolute -left-[60px] -top-1 z-[3] sm:-top-3"
+          :class="i % 2 ? 'sm:-left-[46px]' : 'sm:left-auto sm:-right-[46px]'"
+        >{{ yearStarts[i] }}</span>
         <div class="relative">
           <WashiTape :tone="TONE[m.milestoneType] ?? 'rose'" class="absolute -top-3 left-1/2 z-[2] -translate-x-1/2" :width="100" :rotate="i % 2 ? -5 : 5" />
           <div class="polaroid polaroid-tilt polaroid-hover relative p-3 pb-4" :style="{ '--rot': `${i % 2 ? 1.6 : -1.6}deg` }">
-            <CornerSticker v-if="i % 2 === 0" :seed="m.id ?? i" :salt="3" class="-right-6 top-[46%] w-20 sm:w-24" />
+            <!-- 电脑上贴在左列卡片外侧的左上角，手机上时间线在左边，改贴右上角；都不压描述文字 -->
+            <CornerSticker v-if="memoryStickers[i]" :pick="memoryStickers[i]" class="-right-3 -top-9 w-20 sm:-left-10 sm:right-auto sm:w-24" />
             <div v-if="m.photoUrl" class="film">
               <img
                 :src="m.photoUrl"
@@ -125,3 +142,19 @@ async function drawRandom() {
     </ol>
   </div>
 </template>
+
+<style scoped>
+.year-tag {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1;
+  padding: 6px 10px 5px;
+  color: #51423B;
+  background: var(--color-sun);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sticky);
+  transform: rotate(-6deg);
+  white-space: nowrap;
+}
+html.night .year-tag { color: #1F1916; }
+</style>

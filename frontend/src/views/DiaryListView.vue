@@ -9,6 +9,7 @@ import DiaryCard from '@/components/diary/DiaryCard.vue'
 import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 import Scribble from '@/components/deco/Scribble.vue'
+import { assignStickers } from '@/constants/stickers'
 
 const route = useRoute()
 const router = useRouter()
@@ -23,6 +24,24 @@ const year = ref<number | null>(typeof route.query.year === 'string' ? Number(ro
 const { data: years } = useAsync(() => publicApi.diaryYears())
 
 const hasMore = computed(() => entries.value.length < total.value)
+// 月份分隔条：哪几篇是这个月的第一篇。列表是分页加载的，最后一个月可能还没加载完，那时先不显示篇数
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const monthStarts = computed(() => {
+  const keyOf = (e: DiaryEntry) => (e.diaryDate ?? '').slice(0, 7)
+  const counts = new Map<string, number>()
+  entries.value.forEach((e) => counts.set(keyOf(e), (counts.get(keyOf(e)) ?? 0) + 1))
+  const lastKey = entries.value.length ? keyOf(entries.value[entries.value.length - 1]) : ''
+  return entries.value.map((e, i) => {
+    const key = keyOf(e)
+    if (!key || (i > 0 && keyOf(entries.value[i - 1]) === key)) return null
+    const [y, m] = key.split('-').map(Number)
+    const complete = !hasMore.value || key !== lastKey
+    return { label: `${y} 年 ${m} 月`, latin: MONTHS_EN[m - 1] ?? '', count: complete ? counts.get(key) ?? 0 : 0 }
+  })
+})
+
+// 三张里贴两张，相邻的两张不撞款
+const stickers = computed(() => assignStickers(entries.value.map((e, i) => ((e.id ?? i) % 3 !== 1 ? e.id ?? i : null))))
 
 async function load(reset = false) {
   loading.value = true
@@ -85,9 +104,20 @@ load(true)
 
     <div v-else class="relative grid gap-x-8 gap-y-12 sm:grid-cols-2">
       <Scribble variant="sparkle" class="absolute -top-6 right-2 w-8 text-sun-deep" />
-      <div v-for="(entry, i) in entries" :key="entry.id">
-        <DiaryCard :entry="entry" :index="i" />
-      </div>
+      <template v-for="(entry, i) in entries" :key="entry.id">
+        <!-- 每个月第一篇前面插一条手写的月份分隔条，横跨两栏 -->
+        <div v-if="monthStarts[i]" class="month-divider sm:col-span-2" :class="{ '-mb-4': true, 'mt-4': i > 0 }">
+          <span class="tape tape-sun !h-auto !w-auto shrink-0 -rotate-2 px-4 py-1.5 !opacity-95">
+            <span class="hand relative z-[1] whitespace-nowrap text-[21px] leading-none text-[#51423B] sm:text-[24px]">{{ monthStarts[i]!.label }}</span>
+          </span>
+          <span class="latin hidden text-[22px] text-rose-deep sm:inline">{{ monthStarts[i]!.latin }}</span>
+          <span class="dash-rule min-w-8 flex-1 opacity-70" aria-hidden="true" />
+          <span v-if="monthStarts[i]!.count" class="cute shrink-0 text-[14px] text-ink-faint">本月 {{ monthStarts[i]!.count }} 篇</span>
+        </div>
+        <div>
+          <DiaryCard :entry="entry" :index="i" :sticker="stickers[i]" />
+        </div>
+      </template>
     </div>
 
     <div v-if="hasMore" class="mt-12 text-center">

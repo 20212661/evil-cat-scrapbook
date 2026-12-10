@@ -66,8 +66,8 @@ function clear() {
   <div>
     <div
       v-if="modelValue"
-      class="group relative inline-block overflow-hidden rounded-md border-2 border-dashed border-[var(--color-line)] bg-[var(--color-paper-deep)]"
-      :style="type === 'video' ? { width: '320px' } : { width: '220px' }"
+      class="group relative inline-block min-w-0 max-w-full overflow-hidden rounded-md border-2 border-dashed border-[var(--color-line)] bg-[var(--color-paper-deep)]"
+      :class="type === 'video' ? 'w-[320px]' : 'w-[220px]'"
     >
       <video v-if="type === 'video'" :src="modelValue" controls class="block w-full" preload="metadata" />
       <img v-else :src="modelValue" alt="已上传的图片" class="block aspect-[4/3] w-full object-contain">

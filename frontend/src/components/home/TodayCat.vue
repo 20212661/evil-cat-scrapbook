@@ -8,9 +8,10 @@ import { localDayNumber, mix32 } from '@/utils/random'
 import PolaroidCard from '@/components/photo/PolaroidCard.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import CornerSticker from '@/components/deco/CornerSticker.vue'
+import type { StickerPick } from '@/constants/stickers'
 
 /** exclude：首页拼贴里已经出现的照片地址，今日本喵尽量不和它们重复 */
-const props = withDefaults(defineProps<{ photos: Photo[]; exclude?: string[] }>(), { exclude: () => [] })
+const props = withDefaults(defineProps<{ photos: Photo[]; exclude?: string[]; sticker?: StickerPick | null }>(), { exclude: () => [], sticker: null })
 
 const day = localDayNumber()
 const photo = computed(() => {
@@ -30,7 +31,7 @@ const ratio = computed(() => (photo.value?.width && photo.value?.height ? `${pho
   <section v-if="photo" class="paper paper-lined relative rounded-md px-5 pb-8 pt-9 shadow-[var(--shadow-card)] sm:px-10" style="transform: rotate(-0.4deg)">
     <WashiTape tone="rose" class="absolute -top-3 left-10" :width="104" :rotate="-6" />
     <WashiTape tone="sage" class="absolute -top-3 right-12 hidden sm:inline-block" :width="80" :rotate="5" />
-    <CornerSticker :seed="day" :salt="5" class="-right-4 -bottom-8 w-20 sm:-right-7 sm:w-28" />
+    <CornerSticker :seed="day" :salt="5" :pick="sticker" class="-right-4 -bottom-8 w-20 sm:-right-7 sm:w-28" />
 
     <div class="grid items-center gap-8 sm:grid-cols-[minmax(0,300px)_1fr] sm:gap-12">
       <div class="mx-auto w-full max-w-[300px]">

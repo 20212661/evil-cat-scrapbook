@@ -13,6 +13,8 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppPawTrail: typeof import('./../components/deco/AppPawTrail.vue')['default']
     BackToTop: typeof import('./../components/layout/BackToTop.vue')['default']
+    CatAgeCard: typeof import('./../components/about/CatAgeCard.vue')['default']
+    CatTv: typeof import('./../components/video/CatTv.vue')['default']
     CornerCat: typeof import('./../components/deco/CornerCat.vue')['default']
     CornerSticker: typeof import('./../components/deco/CornerSticker.vue')['default']
     DeskDecor: typeof import('./../components/layout/DeskDecor.vue')['default']
@@ -56,6 +58,7 @@ declare module 'vue' {
     PawIcon: typeof import('./../components/deco/PawIcon.vue')['default']
     PawStamp: typeof import('./../components/deco/PawStamp.vue')['default']
     PeekingCat: typeof import('./../components/deco/PeekingCat.vue')['default']
+    PhotoBoothStrip: typeof import('./../components/about/PhotoBoothStrip.vue')['default']
     PhotoLightbox: typeof import('./../components/photo/PhotoLightbox.vue')['default']
     PolaroidCard: typeof import('./../components/photo/PolaroidCard.vue')['default']
     PublicLayout: typeof import('./../components/layout/PublicLayout.vue')['default']

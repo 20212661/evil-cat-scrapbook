@@ -76,6 +76,9 @@ function onStatusChange(v: boolean | '') {
   page.value = 1
 }
 import PawIcon from '@/components/deco/PawIcon.vue'
+import { diaryCover } from '@/utils/format'
+// 有手账预览图或图片附件时才显示缩略图；视频日记显示心情占位
+const hasThumb = (e: { previewUrl?: string | null; mediaUrl?: string | null; mediaType?: string | null }) => !diaryCover(e).startsWith('/stickers/')
 </script>
 
 <template>
@@ -99,7 +102,7 @@ import PawIcon from '@/components/deco/PawIcon.vue'
       <el-table-column label="封面" width="96">
         <template #default="{ row }">
           <div class="flex h-14 w-20 items-center justify-center overflow-hidden rounded-[3px] border-2 border-white bg-[var(--color-paper-deep)] shadow">
-            <img v-if="row.previewUrl || row.mediaUrl" :src="row.previewUrl || row.mediaUrl" alt="" class="h-full w-full object-cover">
+            <img v-if="hasThumb(row)" :src="diaryCover(row)" alt="" class="h-full w-full object-cover">
             <span v-else class="text-2xl">{{ row.mood || '📝' }}</span>
           </div>
         </template>

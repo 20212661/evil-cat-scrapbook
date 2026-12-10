@@ -1,20 +1,25 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 /** 日记卡片：一张贴着胶带的拍立得，下面写日期、标题、摘要和猫爪数。 */
 import type { DiaryEntry } from '@/api/types'
-import { excerpt, formatDateWithWeekday } from '@/utils/format'
+import { diaryCover, excerpt, formatDateWithWeekday } from '@/utils/format'
 import PawStamp from '@/components/deco/PawStamp.vue'
 import WashiTape from '@/components/deco/WashiTape.vue'
 import CornerSticker from '@/components/deco/CornerSticker.vue'
+import { stickerFor, type StickerPick } from '@/constants/stickers'
 
-const props = withDefaults(defineProps<{ entry: DiaryEntry; index?: number }>(), { index: 0 })
+/** sticker：列表页统一分配好的贴纸（null = 这张不贴）；不传时按 id 自己决定 */
+const props = withDefaults(defineProps<{ entry: DiaryEntry; index?: number; sticker?: StickerPick | null }>(), { index: 0, sticker: undefined })
+const ownSticker = computed<StickerPick | null>(() => {
+  if (props.sticker !== undefined) return props.sticker
+  const seed = props.entry.id ?? props.index
+  return seed % 3 !== 1 ? stickerFor(seed) : null
+})
 
 const tones = ['rose', 'sage', 'kraft', 'sun'] as const
 const tilts = [-3, 2.5, -2, 3.5, -2.5]
 
-function cover(e: DiaryEntry) {
-  return e.previewUrl || e.mediaUrl || '/stickers/box.png'
-}
-void props
+const cover = (e: DiaryEntry) => diaryCover(e)
 </script>
 
 <template>
@@ -31,7 +36,7 @@ void props
           class="polaroid polaroid-tilt polaroid-hover relative block p-3 pb-4"
           :style="{ '--rot': `${tilts[index % 5]}deg` }"
         >
-          <CornerSticker v-if="(entry.id ?? index) % 3 !== 1" :seed="entry.id ?? index" class="-right-5 -top-7 w-20 sm:w-24" />
+          <CornerSticker v-if="ownSticker" :pick="ownSticker" class="-right-5 -top-7 w-20 sm:w-24" />
           <div :class="{ film: !cover(entry).includes('/stickers/') }">
             <img
               :src="cover(entry)"

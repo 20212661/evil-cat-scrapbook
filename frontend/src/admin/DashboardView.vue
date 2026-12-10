@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { adminApi } from '@/api/admin'
 import type { AdminStats, DiaryEntry, GuestbookMessage } from '@/api/types'
 import { useAsync } from '@/composables/useAsync'
-import { formatRelativeTime } from '@/utils/format'
+import { diaryCover, formatRelativeTime } from '@/utils/format'
 import StickyNote from '@/components/deco/StickyNote.vue'
 
 const { data: stats } = useAsync<AdminStats>(() => adminApi.stats())
@@ -46,7 +46,7 @@ const cards = computed(() => [
         </div>
         <ul v-if="recent?.length" class="divide-y divide-dashed divide-[var(--color-line)]">
           <li v-for="e in recent" :key="e.id" class="flex items-center gap-3 py-2.5">
-            <img v-if="e.previewUrl || e.mediaUrl" :src="e.previewUrl || e.mediaUrl || ''" alt="" class="h-12 w-16 shrink-0 rounded-[3px] border-2 border-white object-cover shadow">
+            <img v-if="!diaryCover(e).startsWith('/stickers/')" :src="diaryCover(e)" alt="" class="h-12 w-16 shrink-0 rounded-[3px] border-2 border-white object-cover shadow">
             <div v-else class="flex h-12 w-16 shrink-0 items-center justify-center rounded-[3px] bg-[var(--color-paper-deep)] text-2xl">{{ e.mood || '📝' }}</div>
             <div class="min-w-0 flex-1">
               <RouterLink :to="`/admin/diary/${e.id}/edit`" class="hand block truncate text-[18px] leading-tight text-ink hover:text-rose-deep">{{ e.title }}</RouterLink>

@@ -12,15 +12,29 @@ import LoadingCat from '@/components/deco/LoadingCat.vue'
 import EmptyDoodle from '@/components/deco/EmptyDoodle.vue'
 import HeroCollage from '@/components/home/HeroCollage.vue'
 import TodayCat from '@/components/home/TodayCat.vue'
+import { assignStickers, stickerFor } from '@/constants/stickers'
+import { localDayNumber } from '@/utils/random'
+import { AVATAR_CAPTION, pickCollagePhotos } from '@/utils/collage'
+import type { Photo } from '@/api/types'
 
 const { data: home, loading, error } = useAsync(() => publicApi.home())
 // 「今日本喵」从整面照片墙里挑；照片墙接口失败时退回首页自带的那几张
 const { data: allPhotos, loading: photosLoading } = useAsync(() => publicApi.photos())
+// 「今日本喵」的贴纸；下面「最近的小日子」的贴纸要避开它，免得上下两张一样
+const todaySticker = stickerFor(localDayNumber(), 5)
+const diaryStickers = computed(() => assignStickers((home.value?.recentDiaries ?? []).map((e, i) => ((e.id ?? i) % 3 !== 1 ? e.id ?? i : null)), 0, [todaySticker.src]))
 // 拼贴里用到的照片：头像 + 首页照片里头像以外的前 3 张（和 HeroCollage 的挑法一致）
 const collageUrls = computed(() => {
   if (!home.value) return []
   const avatar = home.value.profile.avatarUrl
-  return [avatar, ...home.value.photos.filter((p) => p.url && p.url !== avatar).slice(0, 3).map((p) => p.url)].filter(Boolean) as string[]
+  return [avatar, ...pickCollagePhotos(avatar, home.value.photos).map((p) => p.url)].filter(Boolean) as string[]
+})
+// 「随手拍」先放拼贴里没出现过的照片，不够 5 张再用拼贴里的补
+const snapshots = computed(() => {
+  const all = home.value?.photos ?? []
+  // 拼贴里用过的、和头像同名的，都算"已经出现过"
+  const seen = (p: Photo) => collageUrls.value.includes(p.url) || p.title?.trim() === AVATAR_CAPTION
+  return [...all.filter((p) => !seen(p)), ...all.filter(seen)].slice(0, 5)
 })
 
 const tilts = [-3, 2.5, -2, 3.5, -2.5]
@@ -98,7 +112,7 @@ onMounted(() => { if (home.value) dropIn() })
       <!-- 今日本喵：等照片墙接口回来再放进来。否则会先按首页自带的那几张挑一张，接口回来后又跳成另一张 -->
       <Transition name="fade">
         <div v-if="!photosLoading" class="mt-20" data-drop>
-          <TodayCat :photos="allPhotos?.length ? allPhotos : home.photos" :exclude="collageUrls" />
+          <TodayCat :photos="allPhotos?.length ? allPhotos : home.photos" :exclude="collageUrls" :sticker="todaySticker" />
         </div>
       </Transition>
 
@@ -112,7 +126,7 @@ onMounted(() => { if (home.value) dropIn() })
         <EmptyDoodle v-if="!home.recentDiaries.length" message="日记本还是空白的，等主人写第一篇。" />
         <div v-else class="grid gap-9 sm:grid-cols-2 sm:gap-8">
           <div v-for="(entry, i) in home.recentDiaries" :key="entry.id" data-drop>
-            <DiaryCard :entry="entry" :index="i" />
+            <DiaryCard :entry="entry" :index="i" :sticker="diaryStickers[i]" />
           </div>
         </div>
       </section>
@@ -138,7 +152,7 @@ onMounted(() => { if (home.value) dropIn() })
         </div>
         <div class="flex flex-wrap items-start justify-center gap-5 sm:gap-6">
           <!-- 窄屏一行 2 张、中屏一行 4 张，只放 4 张；宽屏一行 5 张 -->
-          <div v-for="(photo, i) in home.photos.slice(0, 5)" :key="photo.id" class="w-[44%] sm:w-[22%] lg:w-[17.2%]" :class="{ 'hidden lg:block': i === 4 }" data-drop>
+          <div v-for="(photo, i) in snapshots" :key="photo.id" class="w-[44%] sm:w-[22%] lg:w-[17.2%]" :class="{ 'hidden lg:block': i === 4 }" data-drop>
             <PolaroidCard :src="photo.url" :caption="photo.title" :rotation="tilts[(i + 2) % 5]" :ratio="(photo.width && photo.height) ? `${photo.width} / ${photo.height}` : '4 / 3'" />
           </div>
         </div>
