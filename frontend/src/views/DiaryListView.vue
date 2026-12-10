@@ -105,8 +105,8 @@ load(true)
     <div v-else class="relative grid gap-x-8 gap-y-12 sm:grid-cols-2">
       <Scribble variant="sparkle" class="absolute -top-6 right-2 w-8 text-sun-deep" />
       <template v-for="(entry, i) in entries" :key="entry.id">
-        <!-- 每个月第一篇前面插一条手写的月份分隔条，横跨两栏 -->
-        <div v-if="monthStarts[i]" class="month-divider sm:col-span-2" :class="{ '-mb-4': true, 'mt-4': i > 0 }">
+        <!-- 每个月第一篇前面插一条手写的月份分隔条，横跨两栏。第一条上方也留一点空，给右上角那颗星星 -->
+        <div v-if="monthStarts[i]" class="month-divider -mb-4 mt-4 sm:col-span-2">
           <span class="tape tape-sun !h-auto !w-auto shrink-0 -rotate-2 px-4 py-1.5 !opacity-95">
             <span class="hand relative z-[1] whitespace-nowrap text-[21px] leading-none text-[#51423B] sm:text-[24px]">{{ monthStarts[i]!.label }}</span>
           </span>

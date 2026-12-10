@@ -29,12 +29,15 @@ const collageUrls = computed(() => {
   const avatar = home.value.profile.avatarUrl
   return [avatar, ...pickCollagePhotos(avatar, home.value.photos).map((p) => p.url)].filter(Boolean) as string[]
 })
-// 「随手拍」先放拼贴里没出现过的照片，不够 5 张再用拼贴里的补
+// 「随手拍」先放拼贴里没出现过的照片，不够 5 张再用拼贴里的补；和头像同名的那张放在最后补，免得页面上又出现两处「这就是本喵！」
 const snapshots = computed(() => {
   const all = home.value?.photos ?? []
   // 拼贴里用过的、和头像同名的，都算"已经出现过"
-  const seen = (p: Photo) => collageUrls.value.includes(p.url) || p.title?.trim() === AVATAR_CAPTION
-  return [...all.filter((p) => !seen(p)), ...all.filter(seen)].slice(0, 5)
+  const inCollage = (p: Photo) => collageUrls.value.includes(p.url)
+  const sameName = (p: Photo) => p.title?.trim() === AVATAR_CAPTION
+  const seen = all.filter((p) => inCollage(p) || sameName(p))
+  // 排序是稳定的：拼贴里的保持原顺序在前，同名的那张排到最后
+  return [...all.filter((p) => !inCollage(p) && !sameName(p)), ...seen.sort((a, b) => Number(sameName(a)) - Number(sameName(b)))].slice(0, 5)
 })
 
 const tilts = [-3, 2.5, -2, 3.5, -2.5]

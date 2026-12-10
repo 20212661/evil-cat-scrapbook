@@ -11,13 +11,10 @@ export function ageParts(birthday: string | null | undefined): { years: number; 
   const b = parseDate(birthday)
   const t = today()
   if (!b || b > t) return null
-  // 先算满了几个整月；生日是 31 号这种、目标月没有这一天时，落到那个月最后一天
+  // 先算满了几个整月；生日是 31 号这种、目标月没有这一天时，落到那个月最后一天。
+  // 要拿截断后的那一天来比，不能直接比"几号"：1 月 31 日生的，2 月 28 日当天就满一个月了
   let total = (t.getFullYear() - b.getFullYear()) * 12 + (t.getMonth() - b.getMonth())
-  if (t.getDate() < b.getDate()) total -= 1
-  const anchor = addMonthsClamped(b, total)
-  if (anchor > t) {
-    total -= 1
-  }
+  if (addMonthsClamped(b, total) > t) total -= 1
   const from = addMonthsClamped(b, total)
   const days = Math.round((t.getTime() - from.getTime()) / 86400000)
   return { years: Math.floor(total / 12), months: total % 12, days }

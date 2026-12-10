@@ -22,10 +22,11 @@ const toBirthday = computed(() => daysToNextBirthday(props.birthday))
 
       <template v-if="age">
         <p class="cute mt-5 text-[15px] text-ink-soft">{{ name || '本喵' }}已经在这个世界上待了</p>
+        <!-- 数字和单位绑成一组：窄屏放不下时整组换行，不会把「25」和「天」拆到两行 -->
         <p class="hand mt-1 flex flex-wrap items-baseline gap-x-2 text-ink">
-          <template v-if="age.years"><b class="age-num">{{ age.years }}</b><span class="text-[24px]">岁</span></template>
-          <b class="age-num">{{ age.months }}</b><span class="text-[24px]">个月</span>
-          <b class="age-num">{{ age.days }}</b><span class="text-[24px]">天</span>
+          <span v-if="age.years" class="inline-flex items-baseline gap-x-2"><b class="age-num">{{ age.years }}</b><span class="text-[24px]">岁</span></span>
+          <span class="inline-flex items-baseline gap-x-2"><b class="age-num">{{ age.months }}</b><span class="text-[24px]">个月</span></span>
+          <span class="inline-flex items-baseline gap-x-2"><b class="age-num">{{ age.days }}</b><span class="text-[24px]">天</span></span>
         </p>
       </template>
       <p v-else class="cute mt-5 text-[15px] text-ink-soft">主人还没填本喵的生日，年龄是个谜。</p>

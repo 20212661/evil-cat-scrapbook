@@ -69,7 +69,6 @@ export function splitTags(text: string | null | undefined): string[] {
     .filter(Boolean)
 }
 
-/** 给 yyyy-MM-dd 格式用的"今天" */
 /** 日记的封面图：手账预览图 > 附件里的图片 > 占位贴纸。附件是视频时不能当图片用（会裂图） */
 export function diaryCover(e: { previewUrl?: string | null; mediaUrl?: string | null; mediaType?: string | null } | null | undefined): string {
   if (!e) return ''
@@ -78,6 +77,7 @@ export function diaryCover(e: { previewUrl?: string | null; mediaUrl?: string | 
   return e.mediaUrl && !isVideo ? e.mediaUrl : '/stickers/box.png'
 }
 
+/** 给 yyyy-MM-dd 格式用的"今天" */
 export function todayIso(): string {
   const d = new Date()
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
