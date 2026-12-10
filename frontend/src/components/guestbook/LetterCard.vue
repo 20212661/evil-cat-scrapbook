@@ -24,7 +24,8 @@ const style = computed(() =>
     <span class="latin absolute right-4 top-3 text-[17px] opacity-60">{{ formatDateTime(message.createdAt) }}</span>
     <p class="cute paper-lined whitespace-pre-wrap pr-2 pt-1 text-[15px] leading-[1.9rem]">{{ message.content }}</p>
     <p class="hand mt-3 text-right text-[20px]">—— {{ message.nickname }}</p>
-    <div v-if="message.reply" class="mt-3 flex items-end gap-2 border-t border-dotted border-[rgba(81,66,59,0.3)] pt-3">
+    <!-- 贴纸占着左下角，有回复时把回复往右让一让，别盖住头像和气泡 -->
+    <div v-if="message.reply" class="mt-3 flex items-end gap-2 border-t border-dotted border-[rgba(81,66,59,0.3)] pt-3" :class="{ 'pl-14': showSticker }">
       <img v-if="avatarUrl" :src="avatarUrl" alt="" class="h-9 w-9 shrink-0 rounded-full border-2 border-white object-cover">
       <PawIcon v-else class="h-5 w-5 shrink-0 -rotate-12 text-[#C48481]" />
       <p class="hand rounded-2xl rounded-bl-sm bg-[var(--color-paper-deep)] px-4 py-2 text-[17px] leading-snug" style="background: #EFE7DC">
@@ -51,7 +52,7 @@ const style = computed(() =>
       </div>
     </div>
     <p class="cute mt-3 text-right text-[11px] opacity-60">{{ formatDateTime(message.createdAt) }}</p>
-    <div v-if="message.reply" class="mt-2 flex items-end gap-2 border-t border-dotted border-[rgba(81,66,59,0.3)] pt-3">
+    <div v-if="message.reply" class="mt-2 flex items-end gap-2 border-t border-dotted border-[rgba(81,66,59,0.3)] pt-3" :class="{ 'pl-14': showSticker }">
       <PawIcon class="h-5 w-5 shrink-0 -rotate-12 text-[#C48481]" />
       <p class="hand rounded-2xl rounded-bl-sm px-4 py-2 text-[17px] leading-snug" style="background: rgba(255, 253, 248, 0.6)">{{ message.reply }}</p>
     </div>
@@ -63,7 +64,7 @@ const style = computed(() =>
     <p class="hand whitespace-pre-wrap text-[20px] leading-relaxed">{{ message.content }}</p>
     <p class="hand mt-2 text-right text-[17px]">—— {{ message.nickname }}</p>
     <p class="cute mt-1 text-right text-[11px] opacity-70">{{ formatDateTime(message.createdAt) }}</p>
-    <p v-if="message.reply" class="hand mt-2 rounded-xl bg-[rgba(255,253,248,0.55)] px-3 py-2 text-[16px] leading-snug">
+    <p v-if="message.reply" class="hand mt-2 rounded-xl bg-[rgba(255,253,248,0.55)] px-3 py-2 text-[16px] leading-snug" :class="{ 'ml-14': showSticker }">
       <PawIcon class="mr-1 inline-block h-4 w-4 -rotate-12 align-[-2px] text-[#C48481]" />{{ message.reply }}
     </p>
   </article>

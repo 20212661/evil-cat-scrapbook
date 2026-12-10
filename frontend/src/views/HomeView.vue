@@ -15,7 +15,7 @@ import TodayCat from '@/components/home/TodayCat.vue'
 
 const { data: home, loading, error } = useAsync(() => publicApi.home())
 // 「今日本喵」从整面照片墙里挑；照片墙接口失败时退回首页自带的那几张
-const { data: allPhotos } = useAsync(() => publicApi.photos())
+const { data: allPhotos, loading: photosLoading } = useAsync(() => publicApi.photos())
 // 拼贴里用到的照片：头像 + 首页照片里头像以外的前 3 张（和 HeroCollage 的挑法一致）
 const collageUrls = computed(() => {
   if (!home.value) return []
@@ -95,10 +95,12 @@ onMounted(() => { if (home.value) dropIn() })
         </div>
       </section>
 
-      <!-- 今日本喵 -->
-      <div class="mt-20" data-drop>
-        <TodayCat :photos="allPhotos?.length ? allPhotos : home.photos" :exclude="collageUrls" />
-      </div>
+      <!-- 今日本喵：等照片墙接口回来再放进来。否则会先按首页自带的那几张挑一张，接口回来后又跳成另一张 -->
+      <Transition name="fade">
+        <div v-if="!photosLoading" class="mt-20" data-drop>
+          <TodayCat :photos="allPhotos?.length ? allPhotos : home.photos" :exclude="collageUrls" />
+        </div>
+      </Transition>
 
       <!-- 最近的小日子 -->
       <section class="mt-20">
